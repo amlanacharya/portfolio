@@ -58,6 +58,8 @@ nav ul a:hover { color: var(--ink); }
 
 /* hero */
 .hero { padding: 64px 0 40px; }
+.eyebrow { display: flex; align-items: center; gap: 16px; }
+.avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 1px solid var(--rule); background: var(--panel); flex: none; }
 .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
 h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 6.4vw, 84px); line-height: .98; letter-spacing: -.02em; margin: 14px 0 22px; text-wrap: balance; }
 h1 em { font-style: italic; color: var(--accent); }
@@ -221,6 +223,40 @@ footer h2 { max-width: 18ch; }
   .row { grid-template-columns: 20px 34px 1fr 54px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .row, .row .track i { transition: none; } }
+
+/* project tabs */
+.pdr { margin: 4px 0 14px; }
+.pdr-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--rule); margin-bottom: 12px; flex-wrap: wrap; }
+.pdr-tabs button { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 8px 12px 8px 0; margin-right: 10px; cursor: pointer; }
+.pdr-tabs button:hover { color: var(--ink); }
+.pdr-tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.pdr [role="tabpanel"] p { margin: 0; font-size: 15.5px; color: var(--ink); line-height: 1.6; }
+.pdr-wrap { padding: 8px 24px 6px; }
+.cs-title .lead { margin: 10px 0 0 !important; max-width: 70ch; }
+.sheet .pdr [role="tabpanel"] p { font-size: 16.5px; max-width: 78ch; }
+/* pipeline */
+.pipe { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--font-mono); font-size: 12.5px; }
+.pipe li { border: 1px solid var(--rule); background: var(--paper); padding: 7px 10px; display: flex; gap: 8px; align-items: baseline; }
+.pipe li b { color: var(--accent); font-weight: 500; }
+/* expandable builds */
+.drow { border-bottom: 1px solid var(--rule); }
+.drow summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 220px 1fr 220px; gap: 20px; padding: 14px 0; align-items: baseline; }
+.drow summary::-webkit-details-marker { display: none; }
+.drow summary h3 { font-family: var(--font-display); font-weight: 400; font-size: 24px; margin: 0; line-height: 1.15; }
+.drow summary h3::before { content: "+"; display: inline-block; width: 18px; font-family: var(--font-mono); font-size: 16px; color: var(--accent); }
+.drow[open] summary h3::before { content: "-"; }
+.drow summary p { margin: 0; color: var(--muted); font-size: 15.5px; }
+.drow summary .mono { color: var(--muted); }
+.drow-body { padding: 0 0 18px 0; max-width: 820px; }
+.fde .list-row { grid-template-columns: 220px 1fr 1.3fr; }
+.fde .list-row p { color: var(--muted); }
+.fde .list-row p b { color: var(--ink); font-weight: 600; }
+.coffee { border-top: 1px solid var(--ink); margin-top: 96px; padding: 44px 0 64px; }
+.coffee .wrap { display: grid; grid-template-columns: 180px 1fr; gap: 24px; }
+.topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.topics li { border: 1px solid var(--rule); background: var(--panel); padding: 8px 14px; font-size: 15px; }
+@media (max-width: 900px) { .drow summary, .fde .list-row { grid-template-columns: 1fr; gap: 4px; } }
+@media (max-width: 640px) { .coffee .wrap { grid-template-columns: 1fr; gap: 8px; } .pdr-wrap { padding: 8px 16px 6px; } }
 </style>
 </head>
 <body>
@@ -230,10 +266,13 @@ footer h2 { max-width: 18ch; }
     <a class="name" href="#top">Amlan Acharya</a>
     <ul>
       <li><a href="#proof">Proof</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#depth">Depth</a></li>
-      <li><a href="#engagements">Clients</a></li>
+      <li><a href="#flagship">Flagship</a></li>
+      <li><a href="#agents">Agents</a></li>
+      <li><a href="#harness">Harness</a></li>
+      <li><a href="#modeling">Modeling</a></li>
+      <li><a href="#fde">FDE</a></li>
       <li><a href="#path">Path</a></li>
+      <li><a href="#coffee">Coffee</a></li>
     </ul>
   </div>
 </nav>
@@ -241,14 +280,14 @@ footer h2 { max-width: 18ch; }
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="label">AI Platform Lead / India</span>
+      <div class="eyebrow"><img class="avatar" src="amlan.jpg" alt="Portrait of Amlan Acharya" width="72" height="72"><span class="label">AI Platform Lead / India</span></div>
       <h1>AI systems that <em>show their work.</em></h1>
-      <p class="lede">I design and ship agent, retrieval and modeling systems for <strong>NBFC lenders and FMCG companies</strong>. Models explain. Deterministic tools produce the numbers. Every change is scored against a gate before it ships.</p>
+      <p class="lede">I build agentic systems, custom harnesses and the evaluation that proves they work, then deploy them inside regulated enterprises. <strong>NBFC lenders and FMCG companies</strong>, so far. Models explain. Deterministic tools produce the numbers.</p>
       <div class="facts">
-        <span class="chip">LangGraph multi-agent</span>
+        <span class="chip">Agentic systems</span>
+        <span class="chip">Custom harnesses</span>
+        <span class="chip">Forward-deployed delivery</span>
         <span class="chip">Hybrid RAG</span>
-        <span class="chip">LangFuse tracing</span>
-        <span class="chip">Anthropic SDK</span>
       </div>
     </div>
     <div class="graph" aria-label="Animated diagram of a query moving through a router, specialist agents, a validator and a human approval gate">
@@ -258,71 +297,75 @@ footer h2 { max-width: 18ch; }
   </div>
 </header>
 
-<section class="proof" id="proof">
-  <div class="wrap">
-    <div class="tile"><b class="nw">0.53 to 1.0</b><span>Router accuracy across four eval runs of a multi-agent system. Regressions stay in the log.</span></div>
-    <div class="tile"><b>252</b><span>SKUs forecast and reconciled across a region and channel hierarchy.</span></div>
-    <div class="tile"><b>5</b><span>Real bugs caught by schema contracts at module boundaries before they went silent.</span></div>
-    <div class="tile"><b>1.01</b><span>Max R-hat with zero divergences when the Bayesian promo model recovered known parameters.</span></div>
-  </div>
-</section>
+<section class="proof" id="proof"><div class="wrap">
+  <div class="tile"><b class="nw">150s to 13s</b><span>Formula lineage trace time in the flagship platform after a connection-reuse fix.</span></div>
+  <div class="tile"><b class="nw">0.53 to 1.0</b><span>Router accuracy across four eval runs of a multi-agent system. Regressions stay in the log.</span></div>
+  <div class="tile"><b>5</b><span>Real bugs caught by schema contracts at module boundaries before they went silent.</span></div>
+  <div class="tile"><b>1.01</b><span>Max R-hat with zero divergences when the Bayesian promo model recovered known parameters.</span></div>
+</div></section>
 
 <main>
-<section id="work">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="label">01 / Case studies</span>
-      <div>
-        <h2>Two systems, from problem to result</h2>
-        <p>Open rebuilds of enterprise patterns on synthetic data, so the decisions can be inspected. Client engagements are listed further down.</p>
-      </div>
-    </div>
+<section id="flagship"><div class="wrap">
+  <div class="sec-head"><span class="label">01 / Flagship</span><div><h2>The platform I built and shipped</h2><p>Select Problem, Decision or Result on any project to read that part of the story.</p></div></div>
+  <article class="sheet"><div class="sheet-top"><span class="label">Flagship / enterprise agentic platform</span><span class="label status">Deployed across multiple verticals</span></div><div class="cs-title"><h3>Wekalp, from spreadsheet logic to answers a regulator can audit</h3><p class="lead">Cut a 150 second lineage trace to 13 seconds, and answered formula questions that embeddings could not.</p></div><div class="pdr-wrap"><div class="pdr" data-pdr><div class="pdr-tabs" role="tablist" aria-label="Problem, decision, result"><button type="button" role="tab" id="pdr1-t0" aria-controls="pdr1-p0" aria-selected="true" tabindex="0">Problem</button><button type="button" role="tab" id="pdr1-t1" aria-controls="pdr1-p1" aria-selected="false" tabindex="-1">Decision</button><button type="button" role="tab" id="pdr1-t2" aria-controls="pdr1-p2" aria-selected="false" tabindex="-1">Result</button></div><div role="tabpanel" id="pdr1-p0" aria-labelledby="pdr1-t0"><p>Business logic lives in Excel formulas. A question like how margin is calculated in a given report never matches formula syntax in embedding space, so similarity search returns noise. Regulated users also need every answer traced back to its source.</p></div><div role="tabpanel" id="pdr1-p1" aria-labelledby="pdr1-t1" hidden><p>Stop treating it as a pure RAG problem. Route each question to SQL, a graph or vectors. Compute numbers deterministically and let the model write from computed facts. Route by task, so intent overrides persona: a CFO asking for the formula gets the formula. Make every pipeline node a GO, STOP or WAIT decision, with confidence scores and audit trails built in.</p></div><div role="tabpanel" id="pdr1-p2" aria-labelledby="pdr1-t2" hidden><p>Lineage tracing from a driver cell through work columns to source data works, and a connection-reuse fix took the trace from 150 seconds to 13. Chunk generation and embeddings are complete, and a failing RAG path was repaired across entity resolution, conversation context and report stories. It runs across FMCG financial reporting, banking analytics and supply chain decision intelligence.</p></div></div></div><div class="panel">
+<div class="panel-cols">
+  <div>
+    <span class="label">Seven-stage pipeline. Every node returns GO, STOP or WAIT, and a hard stop short-circuits the run.</span>
+    <ol class="pipe">
+      <li><b>1</b>Ingest</li><li><b>2</b>Guardrails</li><li><b>3</b>Route</li><li><b>4</b>Compute</li><li><b>5</b>Generate</li><li><b>6</b>Human in loop</li><li><b>7</b>Observability</li>
+    </ol>
+    <span class="label" style="display:block;margin-top:20px">Three retrieval engines, one router</span>
+    <table>
+      <tr><td>SQL</td><td>structured and inventory questions, answered from metadata directly</td></tr>
+      <tr><td>Graph</td><td>formula dependencies, lineage, KPI relationships</td></tr>
+      <tr><td>Vectors</td><td>semantic questions, fused with full-text search by rank</td></tr>
+    </table>
+  </div>
+  <div>
+    <span class="label">Production stack</span>
+    <table>
+      <tr><td>Orchestration</td><td>LangGraph with checkpointing and dead-letter handling</td></tr>
+      <tr><td>Models</td><td>AWS Bedrock, routed across Haiku, Sonnet and Opus</td></tr>
+      <tr><td>Retrieval</td><td>pgvector with HNSW, BGE-M3 on SageMaker, Neo4j</td></tr>
+      <tr><td>Compute</td><td>DuckDB over Parquet, Spark SQL for report runs</td></tr>
+      <tr><td>Control</td><td>Bedrock Guardrails, Keycloak, Redis caching</td></tr>
+      <tr><td>Evaluation</td><td>LLM-as-judge with a smaller model judging a larger one, LangFuse traces</td></tr>
+    </table>
+    <span class="label" style="display:block;margin-top:20px">Also shipped</span>
+    <div class="tags"><span class="tag">AI voice bot for collections</span><span class="tag">Internal chatbot</span><span class="tag">Payment-default propensity model</span><span class="tag">KYC masking pipeline</span></div>
+  </div>
+</div>
+</div></article>
+</div></section>
 
-    <article class="sheet">
-      <div class="sheet-top"><span class="label">Multi-agent decision support</span><span class="label status">Built, benchmarked, evaluated</span></div>
-      <div class="cs-title"><h3>Supply chain decision intelligence</h3></div>
-      <div class="cs">
-        <div><h4>Problem</h4><p>A delay shows up in the data, but its cause sits several hops upstream, and nobody can test a fix without touching live state.</p></div>
-        <div><h4>Decision</h4><p>Disruption events are graph nodes, so root cause is a walk upstream. What-ifs run on a cloned graph. Writes stop at a human approval gate. A router sends each question to one of four agents, and documents supply the playbook.</p></div>
-        <div><h4>Result</h4><p>The chosen router scored 0.90 on a 40-query set against seven candidates. Over four eval runs, router accuracy rose from 0.53 to 1.00 and the hallucination guard from 0.67 to 1.00.</p></div>
-      </div>
-      <div class="panel">
-        <div class="panel-cols" id="eval-wrap">
-          <div>
-            <span class="label">Eval harness, four runs against fixed gates</span>
-            <svg class="chart" id="eval-chart" viewBox="0 0 520 230" role="img" aria-label="Line chart of router accuracy, hallucination guard and faithfulness across four evaluation runs"></svg>
-            <p class="note">Run 1 failed three of eight gates and the report is kept. Run 3 regressed from 7 passing cases to 4, and that is logged too.</p>
-            <p class="note"><b>Faithfulness caveat.</b> The jump to 0.85 in run 4 came with a stronger judge model, so I do not count it as a like-for-like gain.</p>
-          </div>
-          <div>
-            <span class="label">Router benchmark, combined score</span>
-            <table id="router-table"></table>
-            <span class="label" style="display:block;margin-top:20px">Embeddings, hit rate at 3 and p50 latency</span>
-            <table>
-              <tr><th>Model</th><th class="num">HR@3</th><th class="num">p50</th></tr>
-              <tr><td>all-MiniLM-L6-v2</td><td class="num">1.00</td><td class="num">6 ms</td></tr>
-              <tr><td>bge-small-en-v1.5</td><td class="num">1.00</td><td class="num">13 ms</td></tr>
-              <tr><td>text-embedding-3-large</td><td class="num">1.00</td><td class="num">747 ms</td></tr>
-            </table>
-            <p class="note">The top embedders tied on quality, so latency decided: the small local model is over 100 times faster than the hosted one.</p>
-          </div>
-        </div>
-        <div class="tags" style="margin-top:18px"><span class="tag">LangGraph</span><span class="tag">NetworkX</span><span class="tag">Qdrant</span><span class="tag">Groq</span><span class="tag">Ollama</span><span class="tag">Plotly</span><span class="tag">Streamlit</span></div>
-      </div>
-    </article>
-
-    <article class="sheet">
-      <div class="sheet-top"><span class="label">NBFC decision platform</span><span class="label status wip">In progress, phases 1 and 2 complete</span></div>
-      <div class="cs-title"><h3>Advay</h3></div>
-      <div class="cs">
-        <div><h4>Problem</h4><p>An assistant for lending teams is only useful if every figure it quotes can be audited back to the data.</p></div>
-        <div><h4>Decision</h4><p>Numbers come only from deterministic SQL tools. The vector index finds evidence and never decides. A graph holds lineage and policy scope. Validation runs before the answer is composed.</p></div>
-        <div><h4>Result</h4><p>Backbone shipped: canonical schema, contract-validated ingestion, versioned loads, a freshness check, and a SQL-backed KPI tool behind FastAPI, with tests for loader, freshness, filters and API. Retrieval and agents wait until the numbers are trusted.</p></div>
-      </div>
-      <div class="panel">
-        <div class="panel-cols">
-          <div>
-            <span class="label">Tool contract</span>
+<section id="agents"><div class="wrap">
+  <div class="sec-head"><span class="label">02 / Agentic systems</span><div><h2>Agents, retrieval and recommendation</h2><p>Open rebuilds of enterprise patterns on synthetic data, so the decisions can be inspected, plus one client recommender. A hollow marker means client work, with no repository link until the client agrees to share one.</p></div></div>
+  <article class="sheet"><div class="sheet-top"><span class="label">Multi-agent decision support</span><span class="label status">Built, benchmarked, evaluated</span></div><div class="cs-title"><h3>Supply chain decision intelligence</h3><p class="lead">Router accuracy rose from 0.53 to 1.00 over four eval runs, with the regressions kept in the log.</p></div><div class="pdr-wrap"><div class="pdr" data-pdr><div class="pdr-tabs" role="tablist" aria-label="Problem, decision, result"><button type="button" role="tab" id="pdr2-t0" aria-controls="pdr2-p0" aria-selected="true" tabindex="0">Problem</button><button type="button" role="tab" id="pdr2-t1" aria-controls="pdr2-p1" aria-selected="false" tabindex="-1">Decision</button><button type="button" role="tab" id="pdr2-t2" aria-controls="pdr2-p2" aria-selected="false" tabindex="-1">Result</button></div><div role="tabpanel" id="pdr2-p0" aria-labelledby="pdr2-t0"><p>A delay shows up in the data, but its cause sits several hops upstream, and nobody can test a fix without touching live state.</p></div><div role="tabpanel" id="pdr2-p1" aria-labelledby="pdr2-t1" hidden><p>Disruption events are graph nodes, so root cause is a walk upstream. What-ifs run on a cloned graph. Writes stop at a human approval gate. A router sends each question to one of four agents, and documents supply the playbook.</p></div><div role="tabpanel" id="pdr2-p2" aria-labelledby="pdr2-t2" hidden><p>The chosen router scored 0.90 on a 40-query set against seven candidates. Router accuracy went from 0.53 to 1.00 and the hallucination guard from 0.67 to 1.00 across four eval runs.</p></div></div></div><div class="panel">
+<div class="panel-cols" id="eval-wrap">
+  <div>
+    <span class="label">Eval harness, four runs against fixed gates</span>
+    <svg class="chart" id="eval-chart" viewBox="0 0 520 230" role="img" aria-label="Line chart of router accuracy, hallucination guard and faithfulness across four evaluation runs"></svg>
+    <p class="note">Run 1 failed three of eight gates and the report is kept. Run 3 regressed from 7 passing cases to 4, and that is logged too.</p>
+    <p class="note"><b>Faithfulness caveat.</b> The jump to 0.85 in run 4 came with a stronger judge model, so I do not count it as a like-for-like gain.</p>
+  </div>
+  <div>
+    <span class="label">Router benchmark, combined score</span>
+    <table id="router-table"></table>
+    <span class="label" style="display:block;margin-top:20px">Embeddings, hit rate at 3 and p50 latency</span>
+    <table>
+      <tr><th>Model</th><th class="num">HR@3</th><th class="num">p50</th></tr>
+      <tr><td>all-MiniLM-L6-v2</td><td class="num">1.00</td><td class="num">6 ms</td></tr>
+      <tr><td>bge-small-en-v1.5</td><td class="num">1.00</td><td class="num">13 ms</td></tr>
+      <tr><td>text-embedding-3-large</td><td class="num">1.00</td><td class="num">747 ms</td></tr>
+    </table>
+    <p class="note">The top embedders tied on quality, so latency decided: the small local model is over 100 times faster than the hosted one.</p>
+  </div>
+</div>
+<div class="tags"><span class="tag">LangGraph</span><span class="tag">NetworkX</span><span class="tag">Qdrant</span><span class="tag">Groq</span><span class="tag">Ollama</span><span class="tag">Plotly</span></div></div></article>
+  <article class="sheet"><div class="sheet-top"><span class="label">NBFC decision platform</span><span class="label status wip">In progress, phases 1 and 2 complete</span></div><div class="cs-title"><h3>Advay</h3><p class="lead">Every number is computed in SQL, and the model is not allowed to make one up.</p></div><div class="pdr-wrap"><div class="pdr" data-pdr><div class="pdr-tabs" role="tablist" aria-label="Problem, decision, result"><button type="button" role="tab" id="pdr3-t0" aria-controls="pdr3-p0" aria-selected="true" tabindex="0">Problem</button><button type="button" role="tab" id="pdr3-t1" aria-controls="pdr3-p1" aria-selected="false" tabindex="-1">Decision</button><button type="button" role="tab" id="pdr3-t2" aria-controls="pdr3-p2" aria-selected="false" tabindex="-1">Result</button></div><div role="tabpanel" id="pdr3-p0" aria-labelledby="pdr3-t0"><p>An assistant for lending teams is only useful if every figure it quotes can be audited back to the data.</p></div><div role="tabpanel" id="pdr3-p1" aria-labelledby="pdr3-t1" hidden><p>Numbers come only from deterministic SQL tools. The vector index finds evidence and never decides. A graph holds lineage and policy scope. Validation runs before the answer is composed.</p></div><div role="tabpanel" id="pdr3-p2" aria-labelledby="pdr3-t2" hidden><p>Backbone shipped: canonical schema, contract-validated ingestion, versioned loads, a freshness check, and a SQL-backed KPI tool behind FastAPI, with tests for loader, freshness, filters and API. Retrieval and agents wait until the numbers are trusted.</p></div></div></div><div class="panel">
+<div class="panel-cols">
+  <div>
+    <span class="label">Tool contract</span>
 <pre class="contract"><span class="k">tool</span>     get_kpi(kpi, filters)
 <span class="k">source</span>   SQL over the filtered grain
 <span class="k">formula</span>  collections_efficiency =
@@ -330,187 +373,87 @@ footer h2 { max-width: 18ch; }
 <span class="g">fails</span>    explicitly when SUM(due) = 0
 <span class="k">guards</span>   dataset freshness, contract
          validation, versioned loads</pre>
-          </div>
-          <div>
-            <span class="label">What each store is allowed to decide</span>
-            <table>
-              <tr><td>PostgreSQL</td><td>canonical numbers</td></tr>
-              <tr><td>Neo4j</td><td>lineage, ownership, policy scope</td></tr>
-              <tr><td>Pinecone</td><td>retrieval only</td></tr>
-              <tr><td>Redis</td><td>local cache</td></tr>
-            </table>
-            <div class="tags" style="margin-top:16px"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Neo4j</span><span class="tag">Pinecone</span><span class="tag">LangGraph</span><span class="tag">Langfuse</span></div>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <span class="label">More builds</span>
-    <div class="list">
-      <div class="list-row"><h3>Paper2Notebook</h3><p>Turns a research paper, by PDF or arXiv link, into a runnable PyTorch notebook with a Colab link.</p><span class="mono">FastAPI, Next.js, Gemini</span></div>
-      <div class="list-row"><h3>Phishing detection</h3><p>A classifier packaged for operation: YAML config, MLflow-tracked experiments, inference module, API and Docker.</p><span class="mono">MLflow, Docker, FastAPI</span></div>
-      <div class="list-row"><h3>Voice and chat agents</h3><p>Reference builds from public course material: a LangGraph WhatsApp agent with long-term memory, and a realtime phone agent over Twilio.</p><span class="mono">LangGraph, Qdrant, Twilio</span></div>
-      <div class="list-row"><h3>Llama 2 experiments</h3><p>Finance RAG, a slide generator, a Lambda deployment, a pet-care bot and a podcast summarizer.</p><span class="mono">Llama 2, AWS, Whisper</span></div>
-    </div>
   </div>
-</section>
+  <div>
+    <span class="label">What each store is allowed to decide</span>
+    <table>
+      <tr><td>PostgreSQL</td><td>canonical numbers</td></tr>
+      <tr><td>Neo4j</td><td>lineage, ownership, policy scope</td></tr>
+      <tr><td>Pinecone</td><td>retrieval only</td></tr>
+      <tr><td>Redis</td><td>local cache</td></tr>
+    </table>
+<div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Neo4j</span><span class="tag">Pinecone</span><span class="tag">LangGraph</span><span class="tag">Langfuse</span></div></div></div></div></article>
+  <div class="grid"><article class="card" style="grid-column: 1 / -1"><span class="label">Recommendation engine</span><h3>Wayfinder, a multi-lane recommender</h3><p class="lead">Cut the compute question from an always-on inference server to a few dollars a month of scheduled jobs.</p><div class="pdr" data-pdr><div class="pdr-tabs" role="tablist" aria-label="Problem, decision, result"><button type="button" role="tab" id="pdr4-t0" aria-controls="pdr4-p0" aria-selected="true" tabindex="0">Problem</button><button type="button" role="tab" id="pdr4-t1" aria-controls="pdr4-p1" aria-selected="false" tabindex="-1">Decision</button><button type="button" role="tab" id="pdr4-t2" aria-controls="pdr4-p2" aria-selected="false" tabindex="-1">Result</button></div><div role="tabpanel" id="pdr4-p0" aria-labelledby="pdr4-t0"><p>A health publisher needs recommendations for anonymous readers across articles, videos, podcasts and how-to cards, and nobody is sure which data actually exists.</p></div><div role="tabpanel" id="pdr4-p1" aria-labelledby="pdr4-t1" hidden><p>Three lanes: semantic similarity, collaborative filtering from session co-views, and a knowledge graph from the condition taxonomy aligned to MeSH and SNOMED CT. A learning-to-rank step recomputes lane weights on a schedule, and serving only reads precomputed scores from a store. A stakeholder questionnaire inventories the real data before architecture is committed.</p></div><div role="tabpanel" id="pdr4-p2" aria-labelledby="pdr4-t2" hidden><p>Batch recomputation puts compute at roughly 2 to 14 dollars a month, and a full stack for 500 concurrent users at an estimated 80 to 165 dollars a month. The questionnaire surfaced the two hardest day-0 blockers early: a content id in the vector payload and a confirmed taxonomy of 34 condition categories.</p></div></div><div class="tags"><span class="tag">Qdrant</span><span class="tag">Redis</span><span class="tag">Learning to rank</span><span class="tag">Knowledge graph</span><span class="tag">ECS Fargate</span><span class="tag">Modal</span></div><span class="repo">Client work. Repo on request, with client approval.</span></article></div>
+  <span class="label">More builds</span>
+  <div class="list"><details class="drow"><summary><h3>Paper2Notebook</h3><p>Turns a research paper or arXiv link into a runnable PyTorch notebook.</p><span class="mono">FastAPI, Next.js, Gemini</span></summary><div class="drow-body"><div class="pdr" data-pdr><div class="pdr-tabs" role="tablist" aria-label="Problem, decision, result"><button type="button" role="tab" id="pdr15-t0" aria-controls="pdr15-p0" aria-selected="true" tabindex="0">Problem</button><button type="button" role="tab" id="pdr15-t1" aria-controls="pdr15-p1" aria-selected="false" tabindex="-1">Decision</button><button type="button" role="tab" id="pdr15-t2" aria-controls="pdr15-p2" aria-selected="false" tabindex="-1">Result</button></div><div role="tabpanel" id="pdr15-p0" aria-labelledby="pdr15-t0"><p>Reproducing a paper means hours of setup before you learn whether the method works.</p></div><div role="tabpanel" id="pdr15-p1" aria-labelledby="pdr15-t1" hidden><p>Extract text and equations with PyMuPDF, have Gemini 2.5 Pro write reduced-scale PyTorch that runs on a CPU, and assemble a structured notebook with nbformat.</p></div><div role="tabpanel" id="pdr15-p2" aria-labelledby="pdr15-t2" hidden><p>A paper becomes a notebook with abstract, methodology, experiments and conclusion, detected dependencies and a one-click Colab link.</p></div></div></div></details><details class="drow"><summary><h3>Phishing detection</h3><p>A classifier packaged for operation.</p><span class="mono">MLflow, Docker, FastAPI</span></summary><div class="drow-body"><div class="pdr" data-pdr><div class="pdr-tabs" role="tablist" aria-label="Problem, decision, result"><button type="button" role="tab" id="pdr16-t0" aria-controls="pdr16-p0" aria-selected="true" tabindex="0">Problem</button><button type="button" role="tab" id="pdr16-t1" aria-controls="pdr16-p1" aria-selected="false" tabindex="-1">Decision</button><button type="button" role="tab" id="pdr16-t2" aria-controls="pdr16-p2" aria-selected="false" tabindex="-1">Result</button></div><div role="tabpanel" id="pdr16-p0" aria-labelledby="pdr16-t0"><p>A model that works in a notebook cannot be trained or served repeatably.</p></div><div role="tabpanel" id="pdr16-p1" aria-labelledby="pdr16-t1" hidden><p>YAML configuration, MLflow experiment tracking, a separate inference module, an API and a Dockerfile.</p></div><div role="tabpanel" id="pdr16-p2" aria-labelledby="pdr16-t2" hidden><p>A repeatable train and serve path instead of a one-off notebook.</p></div></div></div></details><details class="drow"><summary><h3>Voice and chat agents</h3><p>Reference builds from public course material.</p><span class="mono">LangGraph, Qdrant, Twilio</span></summary><div class="drow-body"><div class="pdr" data-pdr><div class="pdr-tabs" role="tablist" aria-label="Problem, decision, result"><button type="button" role="tab" id="pdr17-t0" aria-controls="pdr17-p0" aria-selected="true" tabindex="0">Problem</button><button type="button" role="tab" id="pdr17-t1" aria-controls="pdr17-p1" aria-selected="false" tabindex="-1">Decision</button><button type="button" role="tab" id="pdr17-t2" aria-controls="pdr17-p2" aria-selected="false" tabindex="-1">Result</button></div><div role="tabpanel" id="pdr17-p0" aria-labelledby="pdr17-t0"><p>Production voice and messaging stacks have many moving parts that are easy to get wrong.</p></div><div role="tabpanel" id="pdr17-p1" aria-labelledby="pdr17-t1" hidden><p>A LangGraph WhatsApp agent with memory extraction, routing and summarization, and a realtime phone agent over Twilio with speech-to-text, an agent with a search tool, and speech synthesis.</p></div><div role="tabpanel" id="pdr17-p2" aria-labelledby="pdr17-t2" hidden><p>Two working reference systems that taught the shape of memory and latency problems, built from public course material.</p></div></div></div></details><details class="drow"><summary><h3>Llama 2 experiments</h3><p>Where the hands-on habit started.</p><span class="mono">Llama 2, AWS, Whisper</span></summary><div class="drow-body"><div class="pdr" data-pdr><div class="pdr-tabs" role="tablist" aria-label="Problem, decision, result"><button type="button" role="tab" id="pdr18-t0" aria-controls="pdr18-p0" aria-selected="true" tabindex="0">Problem</button><button type="button" role="tab" id="pdr18-t1" aria-controls="pdr18-p1" aria-selected="false" tabindex="-1">Decision</button><button type="button" role="tab" id="pdr18-t2" aria-controls="pdr18-p2" aria-selected="false" tabindex="-1">Result</button></div><div role="tabpanel" id="pdr18-p0" aria-labelledby="pdr18-t0"><p>Open models were new and nobody knew what they could do.</p></div><div role="tabpanel" id="pdr18-p1" aria-labelledby="pdr18-t1" hidden><p>Finance RAG, a slide generator, a Lambda deployment, a pet-care bot and a podcast summarizer built on Whisper.</p></div><div role="tabpanel" id="pdr18-p2" aria-labelledby="pdr18-t2" hidden><p>A set of small end-to-end builds that set the pattern of learning by shipping.</p></div></div></div></details></div>
+</div></section>
 
-<section id="depth">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="label">02 / Depth</span>
-      <div>
-        <h2>Modeling, recommenders and evaluation</h2>
-        <p>A hollow marker means client work. It has no repository link until the client agrees to share one.</p>
-      </div>
-    </div>
+<section id="harness"><div class="wrap">
+  <div class="sec-head"><span class="label">03 / Custom agents and harness</span><div><h2>The loop, the tools and the proof around the model</h2><p>Agent equals model plus harness. This is the part I build most deliberately.</p></div></div>
+  <div class="grid"><article class="card"><span class="label">Custom harness</span><h3>Plan, execute, review pipeline</h3><p class="lead">Three models in sequence, every hand-off traced.</p><div class="pdr" data-pdr><div class="pdr-tabs" role="tablist" aria-label="Problem, decision, result"><button type="button" role="tab" id="pdr5-t0" aria-controls="pdr5-p0" aria-selected="true" tabindex="0">Problem</button><button type="button" role="tab" id="pdr5-t1" aria-controls="pdr5-p1" aria-selected="false" tabindex="-1">Decision</button><button type="button" role="tab" id="pdr5-t2" aria-controls="pdr5-p2" aria-selected="false" tabindex="-1">Result</button></div><div role="tabpanel" id="pdr5-p0" aria-labelledby="pdr5-t0"><p>A single model both writing and checking its own code hides failures, and a bad hand-off is hard to find after the fact.</p></div><div role="tabpanel" id="pdr5-p1" aria-labelledby="pdr5-t1" hidden><p>A LangGraph pipeline where one model plans, a coding model executes and a third reviews, with each step traced in LangFuse.</p></div><div role="tabpanel" id="pdr5-p2" aria-labelledby="pdr5-t2" hidden><p>A development loop where every plan, patch and review is inspectable, so a bad hand-off can be located and fixed.</p></div></div><div class="tags"><span class="tag">LangGraph</span><span class="tag">LangFuse</span></div><span class="repo open">Personal tooling.</span></article><article class="card"><span class="label">Harness in a locked-down network</span><h3>Claude Code on a managed corporate machine</h3><p class="lead">Root-caused a multi-layer block and wrote it up so the team could reuse the fix.</p><div class="pdr" data-pdr><div class="pdr-tabs" role="tablist" aria-label="Problem, decision, result"><button type="button" role="tab" id="pdr6-t0" aria-controls="pdr6-p0" aria-selected="true" tabindex="0">Problem</button><button type="button" role="tab" id="pdr6-t1" aria-controls="pdr6-p1" aria-selected="false" tabindex="-1">Decision</button><button type="button" role="tab" id="pdr6-t2" aria-controls="pdr6-p2" aria-selected="false" tabindex="-1">Result</button></div><div role="tabpanel" id="pdr6-p0" aria-labelledby="pdr6-t0"><p>AI coding tools failed on a managed machine behind a corporate proxy, and the cause was not one thing but several layers.</p></div><div role="tabpanel" id="pdr6-p1" aria-labelledby="pdr6-t1" hidden><p>Isolated each layer: certificate trust, proxy routing, and a data-loss prevention engine that blocked code-shaped requests to the API. Worked around the blocked token refresh with a long-lived token, and recorded the gotcha that logging in again recreates the dependency. Encoded coding conventions and custom skills into a project instruction file.</p></div><div role="tabpanel" id="pdr6-p2" aria-labelledby="pdr6-t2" hidden><p>Claude Code became the primary coding environment on that machine, and the diagnostic is documented as a shareable artifact.</p></div></div><div class="tags"><span class="tag">Claude Code</span><span class="tag">MCP</span><span class="tag">Skills</span><span class="tag">WSL2</span></div><span class="repo open">Experience, not a repo.</span></article><article class="card"><span class="label">Learning in public</span><h3>Harness engineering curriculum</h3><p class="lead">A syllabus that fuses evaluation engineering with enterprise hardening.</p><div class="pdr" data-pdr><div class="pdr-tabs" role="tablist" aria-label="Problem, decision, result"><button type="button" role="tab" id="pdr7-t0" aria-controls="pdr7-p0" aria-selected="true" tabindex="0">Problem</button><button type="button" role="tab" id="pdr7-t1" aria-controls="pdr7-p1" aria-selected="false" tabindex="-1">Decision</button><button type="button" role="tab" id="pdr7-t2" aria-controls="pdr7-p2" aria-selected="false" tabindex="-1">Result</button></div><div role="tabpanel" id="pdr7-p0" aria-labelledby="pdr7-t0"><p>Most harness material teaches the agent loop and stops. It rarely shows how to prove a harness works or run it where networks are controlled.</p></div><div role="tabpanel" id="pdr7-p1" aria-labelledby="pdr7-t1" hidden><p>A Python-first curriculum over the agent loop, tool layer, context engine, durable execution and orchestration, with done-when criteria per module and a forefront track on eval harnesses with bootstrap confidence intervals and fault injection.</p></div><div role="tabpanel" id="pdr7-p2" aria-labelledby="pdr7-t2" hidden><p>A positioning thesis and a working build spine: the engineer who can prove a harness works and ship it inside a locked-down enterprise.</p></div></div><div class="tags"><span class="tag">Agent loop</span><span class="tag">Context engine</span><span class="tag">Fault injection</span><span class="tag">Durable execution</span></div><span class="repo open">In progress. Notes in a private repo.</span></article><article class="card"><span class="label">Custom agents</span><h3>JARVIS, a multi-agent concierge</h3><p class="lead">Specialist agents coordinating over open protocols.</p><div class="pdr" data-pdr><div class="pdr-tabs" role="tablist" aria-label="Problem, decision, result"><button type="button" role="tab" id="pdr8-t0" aria-controls="pdr8-p0" aria-selected="true" tabindex="0">Problem</button><button type="button" role="tab" id="pdr8-t1" aria-controls="pdr8-p1" aria-selected="false" tabindex="-1">Decision</button><button type="button" role="tab" id="pdr8-t2" aria-controls="pdr8-p2" aria-selected="false" tabindex="-1">Result</button></div><div role="tabpanel" id="pdr8-p0" aria-labelledby="pdr8-t0"><p>A personal assistant that does many jobs needs specialists that can hand work to each other without a monolithic prompt.</p></div><div role="tabpanel" id="pdr8-p1" aria-labelledby="pdr8-t1" hidden><p>Google ADK agents with MCP tools, coordinating over the A2A protocol.</p></div><div role="tabpanel" id="pdr8-p2" aria-labelledby="pdr8-t2" hidden><p>Built as a capstone for the Kaggle Agents Intensive, and still the testbed for RAG optimization work.</p></div></div><div class="tags"><span class="tag">Google ADK</span><span class="tag">MCP</span><span class="tag">A2A</span></div><span class="repo open">Open code: <a href="https://github.com/amlanacharya/google-agent-kaggle-jarvis">google-agent-kaggle-jarvis</a></span></article><article class="card"><span class="label">Eval-first</span><h3>FinRAG, a RAG benchmark with a statistical gate</h3><p class="lead">The harness comes before the ingestion code.</p><div class="pdr" data-pdr><div class="pdr-tabs" role="tablist" aria-label="Problem, decision, result"><button type="button" role="tab" id="pdr9-t0" aria-controls="pdr9-p0" aria-selected="true" tabindex="0">Problem</button><button type="button" role="tab" id="pdr9-t1" aria-controls="pdr9-p1" aria-selected="false" tabindex="-1">Decision</button><button type="button" role="tab" id="pdr9-t2" aria-controls="pdr9-p2" aria-selected="false" tabindex="-1">Result</button></div><div role="tabpanel" id="pdr9-p0" aria-labelledby="pdr9-t0"><p>RAG ideas get tried without fixed baselines or datasets, so nobody can tell whether a change helped.</p></div><div role="tabpanel" id="pdr9-p1" aria-labelledby="pdr9-t1" hidden><p>Offline hybrid RAG over SEC 10-K filings scored on FinanceBench. Changes must clear a bootstrap confidence-interval gate against frozen baselines, and a judge rubric separates appropriate refusals from inappropriate ones.</p></div><div role="tabpanel" id="pdr9-p2" aria-labelledby="pdr9-t2" hidden><p>A benchmark design where a method is promoted only when it beats the baseline beyond noise, planned with a public write-up of recall numbers and failure types.</p></div></div><div class="tags"><span class="tag">DuckDB</span><span class="tag">Docling</span><span class="tag">LanceDB</span><span class="tag">FlashRAG</span></div><span class="repo open">Personal study. Write-up to follow.</span></article><article class="card"><span class="label">Design</span><h3>Enclave, an airgapped platform for regulated industries</h3><p class="lead">One engine, a new client by writing a manifest instead of rebuilding.</p><div class="pdr" data-pdr><div class="pdr-tabs" role="tablist" aria-label="Problem, decision, result"><button type="button" role="tab" id="pdr10-t0" aria-controls="pdr10-p0" aria-selected="true" tabindex="0">Problem</button><button type="button" role="tab" id="pdr10-t1" aria-controls="pdr10-p1" aria-selected="false" tabindex="-1">Decision</button><button type="button" role="tab" id="pdr10-t2" aria-controls="pdr10-p2" aria-selected="false" tabindex="-1">Result</button></div><div role="tabpanel" id="pdr10-p0" aria-labelledby="pdr10-t0"><p>Regulated clients cannot use cloud model APIs, and rebuilding a system per client does not scale.</p></div><div role="tabpanel" id="pdr10-p1" aria-labelledby="pdr10-t1" hidden><p>An 18-part engine with vectorless-first retrieval, LangGraph orchestration, DSPy, guardrails and zero-egress serving. A Domain Manifest configures each industry, drafted by an authoring agent and signed off by a human. NBFC and clinical are the two reference domains.</p></div><div role="tabpanel" id="pdr10-p2" aria-labelledby="pdr10-t2" hidden><p>A complete architecture across ten editable diagrams. Reviewing it against current terms exposed a gap in my own design: a linear pipeline with no retry or step budget, which needs a bounded loop.</p></div></div><div class="tags"><span class="tag">LangGraph</span><span class="tag">DSPy</span><span class="tag">Neo4j</span><span class="tag">LoRA</span></div><span class="repo open">Capstone design, no client data.</span></article></div>
+</div></section>
 
-    <div class="group"><h3>Data science and Bayesian modeling</h3><span class="label">FMCG</span></div>
-    <div class="grid">
-      <article class="card">
-        <span class="label">Trade promotion optimization</span>
-        <h3>Bayesian hierarchical mixed-effects estimation</h3>
-        <p class="lead">Replaced simulated Bayesian diagnostics with real sampling in a production promo engine.</p>
-        <p>Crossed non-centered random intercepts and slopes across SKU, region and channel, fit with PyMC and NUTS. The Hill curves and the MILP and annealing optimizers downstream are untouched. Verified by parameter recovery before merge, and fits run as background jobs.</p>
-        <div class="tags"><span class="tag">PyMC</span><span class="tag">ArviZ</span><span class="tag">statsmodels</span><span class="tag">MILP</span></div>
-        <span class="repo">Client work. Repo on request, with client approval.</span>
-      </article>
-      <article class="card">
-        <span class="label">Promo response</span>
-        <h3>Elasticity on zero-heavy sales data</h3>
-        <p class="lead">Estimated promo response on about 297,000 rows, half of them zeros.</p>
-        <p>Hierarchy of territory, channel, customer tier and SKU, a log1p transform for the skew, and real NUTS sampling in place of a simulated sampler.</p>
-        <div class="tags"><span class="tag">PyMC</span><span class="tag">Bambi</span></div>
-        <span class="repo">Client data. Repo on request, with client approval.</span>
-      </article>
-      <article class="card">
-        <span class="label">Forecasting</span>
-        <h3>Hierarchical weekly demand pipeline</h3>
-        <p class="lead">252 SKUs forecast and reconciled, with five bugs caught by schema contracts.</p>
-        <p>Censoring corrected first, then ETS, Croston TSB and quantile LightGBM routed by demand pattern and reconciled with MinTrace. Each layer has to beat seasonal naive by segment before it stays.</p>
-        <div class="tags"><span class="tag">LightGBM</span><span class="tag">statsmodels</span><span class="tag">MLflow</span></div>
-        <span class="repo open">Open code: <a href="https://github.com/amlanacharya/DS_Forecasting">DS_Forecasting</a></span>
-      </article>
-      <article class="card">
-        <span class="label">Segmentation</span>
-        <h3>Customer segments from discount data</h3>
-        <p class="lead">Separated how large a customer is from how they buy.</p>
-        <p>Clustering over promotional discount behaviour with NMF, K-Means and Gaussian mixtures.</p>
-        <div class="tags"><span class="tag">NMF</span><span class="tag">K-Means</span><span class="tag">GMM</span></div>
-        <span class="repo">Client data. Repo on request, with client approval.</span>
-      </article>
-    </div>
+<section id="modeling"><div class="wrap">
+  <div class="sec-head"><span class="label">04 / Data science and modeling</span><div><h2>Statistics under the agents</h2><p>Bayesian estimation and forecasting for FMCG, where the numbers have to hold up.</p></div></div>
+  <div class="grid"><article class="card"><span class="label">Trade promotion optimization</span><h3>Bayesian hierarchical mixed-effects estimation</h3><p class="lead">Replaced simulated Bayesian diagnostics with real sampling in a production promo engine.</p><div class="pdr" data-pdr><div class="pdr-tabs" role="tablist" aria-label="Problem, decision, result"><button type="button" role="tab" id="pdr11-t0" aria-controls="pdr11-p0" aria-selected="true" tabindex="0">Problem</button><button type="button" role="tab" id="pdr11-t1" aria-controls="pdr11-p1" aria-selected="false" tabindex="-1">Decision</button><button type="button" role="tab" id="pdr11-t2" aria-controls="pdr11-p2" aria-selected="false" tabindex="-1">Result</button></div><div role="tabpanel" id="pdr11-p0" aria-labelledby="pdr11-t0"><p>The promo engine reported Bayesian-sounding diagnostics that came from closed-form formulas, and a single national slope was faked into cell-level variation.</p></div><div role="tabpanel" id="pdr11-p1" aria-labelledby="pdr11-t1" hidden><p>Crossed non-centered random intercepts and slopes across SKU, region and channel, fit with PyMC and NUTS. Only the beta step changes. The Hill curves and the MILP and annealing optimizers downstream stay untouched, and fits run as background jobs.</p></div><div role="tabpanel" id="pdr11-p2" aria-labelledby="pdr11-t2" hidden><p>Parameter recovery on synthetic data passed before merge: max R-hat 1.01 with zero divergences.</p></div></div><div class="tags"><span class="tag">PyMC</span><span class="tag">ArviZ</span><span class="tag">statsmodels</span><span class="tag">MILP</span></div><span class="repo">Client work. Repo on request, with client approval.</span></article><article class="card"><span class="label">Promo response</span><h3>Elasticity on zero-heavy sales data</h3><p class="lead">Estimated promo response on about 297,000 rows, half of them zeros.</p><div class="pdr" data-pdr><div class="pdr-tabs" role="tablist" aria-label="Problem, decision, result"><button type="button" role="tab" id="pdr12-t0" aria-controls="pdr12-p0" aria-selected="true" tabindex="0">Problem</button><button type="button" role="tab" id="pdr12-t1" aria-controls="pdr12-p1" aria-selected="false" tabindex="-1">Decision</button><button type="button" role="tab" id="pdr12-t2" aria-controls="pdr12-p2" aria-selected="false" tabindex="-1">Result</button></div><div role="tabpanel" id="pdr12-p0" aria-labelledby="pdr12-t0"><p>Sales are sparse, promo columns are sparser still, and metrics distort in raw space.</p></div><div role="tabpanel" id="pdr12-p1" aria-labelledby="pdr12-t1" hidden><p>A hierarchy of territory, channel, customer tier and SKU, a log1p transform for the skew, and real NUTS sampling in place of a simulated sampler.</p></div><div role="tabpanel" id="pdr12-p2" aria-labelledby="pdr12-t2" hidden><p>A reference implementation that handles the sparsity, with the version-fragile ArviZ calls made robust.</p></div></div><div class="tags"><span class="tag">PyMC</span><span class="tag">Bambi</span></div><span class="repo">Client work. Repo on request, with client approval.</span></article><article class="card"><span class="label">Forecasting</span><h3>Hierarchical weekly demand pipeline</h3><p class="lead">252 SKUs forecast and reconciled, with five bugs caught by schema contracts.</p><div class="pdr" data-pdr><div class="pdr-tabs" role="tablist" aria-label="Problem, decision, result"><button type="button" role="tab" id="pdr13-t0" aria-controls="pdr13-p0" aria-selected="true" tabindex="0">Problem</button><button type="button" role="tab" id="pdr13-t1" aria-controls="pdr13-p1" aria-selected="false" tabindex="-1">Decision</button><button type="button" role="tab" id="pdr13-t2" aria-controls="pdr13-p2" aria-selected="false" tabindex="-1">Result</button></div><div role="tabpanel" id="pdr13-p0" aria-labelledby="pdr13-t0"><p>Stockouts censor demand, promos distort it, and one model does not fit every series.</p></div><div role="tabpanel" id="pdr13-p1" aria-labelledby="pdr13-t1" hidden><p>Censoring corrected first, then ETS, Croston TSB and quantile LightGBM routed by demand pattern and reconciled with MinTrace. Every layer has to beat seasonal naive by segment before it stays.</p></div><div role="tabpanel" id="pdr13-p2" aria-labelledby="pdr13-t2" hidden><p>Schema contracts at module boundaries caught five real bugs before they went silent, and a metric hierarchy from MASE to forecast value added keeps the story honest.</p></div></div><div class="tags"><span class="tag">LightGBM</span><span class="tag">statsmodels</span><span class="tag">MLflow</span></div><span class="repo open">Open code: <a href="https://github.com/amlanacharya/DS_Forecasting">DS_Forecasting</a></span></article><article class="card"><span class="label">Segmentation</span><h3>Customer segments from discount data</h3><p class="lead">Separated how large a customer is from how they buy.</p><div class="pdr" data-pdr><div class="pdr-tabs" role="tablist" aria-label="Problem, decision, result"><button type="button" role="tab" id="pdr14-t0" aria-controls="pdr14-p0" aria-selected="true" tabindex="0">Problem</button><button type="button" role="tab" id="pdr14-t1" aria-controls="pdr14-p1" aria-selected="false" tabindex="-1">Decision</button><button type="button" role="tab" id="pdr14-t2" aria-controls="pdr14-p2" aria-selected="false" tabindex="-1">Result</button></div><div role="tabpanel" id="pdr14-p0" aria-labelledby="pdr14-t0"><p>Customers that spend alike are not necessarily customers that buy alike.</p></div><div role="tabpanel" id="pdr14-p1" aria-labelledby="pdr14-t1" hidden><p>Clustering over promotional discount behaviour with NMF, K-Means and Gaussian mixtures, splitting size from shape.</p></div><div role="tabpanel" id="pdr14-p2" aria-labelledby="pdr14-t2" hidden><p>Segments that describe buying pattern, independent of volume.</p></div></div><div class="tags"><span class="tag">NMF</span><span class="tag">K-Means</span><span class="tag">GMM</span></div><span class="repo">Client work. Repo on request, with client approval.</span></article></div>
+</div></section>
 
-    <div class="group"><h3>Recommendation systems</h3><span class="label">Content</span></div>
-    <div class="grid">
-      <article class="card" style="grid-column: 1 / -1">
-        <span class="label">Design in progress</span>
-        <h3>Wayfinder, a multi-engine content recommender</h3>
-        <p class="lead">A three-layer plan for a health publisher that ships value on day 0 and learns from behaviour later.</p>
-        <p>Semantic similarity from Qdrant embeddings first, item-based collaborative filtering from session co-views second, then a knowledge graph from the condition taxonomy and internal links, aligned to MeSH and SNOMED CT. A condition-scoped popularity signal covers cold starts. A stakeholder questionnaire inventories the real data before any architecture is committed, which splits the work into what is blocked and what can be built now.</p>
-        <div class="tags"><span class="tag">Qdrant</span><span class="tag">Next.js</span><span class="tag">Postgres</span><span class="tag">Knowledge graph</span></div>
-        <span class="repo">Client work. Repo on request, with client approval.</span>
-      </article>
-    </div>
+<section id="fde"><div class="wrap">
+  <div class="sec-head"><span class="label">05 / Forward-deployed toolkit</span><div><h2>The skills around the code</h2><p>What it takes to take an AI system into a client and keep it there.</p></div></div>
+  <div class="list fde"><div class="list-row"><h3>Cost estimation</h3><p><b>Sizing a system before building it, in dollars per month, at several load tiers.</b></p><p>Compared SageMaker, ECS Fargate, EC2, Railway and Modal at 100, 500 and 1000 concurrent users for a recommender, then reframed the problem when it turned out to be batch weight updates. Routes models across three price tiers in production, and named per-tenant cost attribution as the gap to close.</p></div><div class="list-row"><h3>Scoping and discovery</h3><p><b>Turning a vague request into what is blocked and what can be built now.</b></p><p>A stakeholder questionnaire that inventories real data before design. A manifest drafted from a scope-of-work document and sample data, reviewed by a human before it instantiates anything.</p></div><div class="list-row"><h3>Evaluation gates</h3><p><b>Deciding with statistics whether a change helped.</b></p><p>Frozen baselines, bootstrap confidence intervals, fixed gates for faithfulness, router accuracy and refusal behaviour, and failed runs kept in the report.</p></div><div class="list-row"><h3>Constrained environments</h3><p><b>Making AI tooling run where networks and data are controlled.</b></p><p>Proxy and data-loss prevention debugging on a managed machine. An airgapped platform designed for zero provable egress.</p></div><div class="list-row"><h3>Documentation for handover</h3><p><b>Explaining an undocumented system to product managers and engineers at once.</b></p><p>Click-by-click journeys: which screen action fires which APIs, which tables change, how metadata flows downstream. An expandable decision map where each pipeline node is a GO, STOP or WAIT.</p></div><div class="list-row"><h3>Tenant onboarding</h3><p><b>Standing up a new client without a rebuild.</b></p><p>A domain manifest holds ontology, adapters, guardrail policy and eval seeds, so a new industry is configuration plus review.</p></div></div>
+  <div class="group"><h3>Client work I can walk through</h3><span class="label">Names and code stay private</span></div>
+  
+<div class="eng-scroll">
+  <table class="eng">
+    <tr><td>Enterprise AI platform</td><td class="shape">Wekalp, the flagship above, across banking, FMCG and logistics.</td><td class="repo-cell">Employer IP, not shareable</td></tr>
+    <tr><td>NBFC lending</td><td class="shape">Proofs of concept and enterprise builds: multi-agent orchestration, hybrid RAG and the observability around them.</td><td class="repo-cell">Repo on request, with client approval</td></tr>
+    <tr><td>FMCG, trade promotion</td><td class="shape">Bayesian estimation of promo response for a production optimization engine.</td><td class="repo-cell">Repo on request, with client approval</td></tr>
+    <tr><td>FMCG, demand and promo</td><td class="shape">Hierarchical elasticity modeling on sparse sales data, and customer segmentation.</td><td class="repo-cell">Repo on request, with client approval</td></tr>
+    <tr><td>Health publishing</td><td class="shape">A lane-based content recommendation engine and its deployment cost model.</td><td class="repo-cell">Repo on request, with client approval</td></tr>
+  </table>
+</div>
 
-    <div class="group"><h3>Harness engineering and evaluation</h3><span class="label">Proof that it works</span></div>
-    <div class="grid">
-      <article class="card">
-        <span class="label">Study design</span>
-        <h3>FinRAG, an eval-first RAG benchmark</h3>
-        <p class="lead">The harness comes before the ingestion code.</p>
-        <p>Offline hybrid RAG over SEC 10-K filings scored on FinanceBench. Changes pass a bootstrap confidence-interval gate against frozen baselines, and a Claude-as-judge rubric separates appropriate refusals from inappropriate ones.</p>
-        <div class="tags"><span class="tag">DuckDB</span><span class="tag">Docling</span><span class="tag">LanceDB</span></div>
-        <span class="repo open">Personal study. Write-up to follow.</span>
-      </article>
-      <article class="card">
-        <span class="label">Agent workflow</span>
-        <h3>Plan, execute, review pipeline</h3>
-        <p class="lead">Three models in sequence, every hand-off traced.</p>
-        <p>A LangGraph development pipeline where one model plans, a coding model executes and a third reviews, with each step in LangFuse so a bad hand-off can be found.</p>
-        <div class="tags"><span class="tag">LangGraph</span><span class="tag">LangFuse</span></div>
-        <span class="repo open">Personal tooling.</span>
-      </article>
-      <article class="card">
-        <span class="label">Capstone design</span>
-        <h3>Enclave, a private AI platform for regulated industries</h3>
-        <p class="lead">An airgapped, domain-agnostic platform in an 18-part architecture.</p>
-        <p>Vectorless-first retrieval, LangGraph orchestration, DSPy, guardrails, and a Domain Manifest that configures each industry. Designed in the Forward Deployed AI Engineering cohort at IIT Roorkee.</p>
-        <span class="repo open">Architecture work, no client data.</span>
-      </article>
-      <article class="card">
-        <span class="label">Practice</span>
-        <h3>AI tooling inside locked-down networks</h3>
-        <p class="lead">A harness nobody can run is not shipped.</p>
-        <p>Corporate proxies, data-loss prevention and managed machines break AI tooling in unglamorous ways. I debug those layers as part of delivery.</p>
-        <span class="repo open">Experience, not a repo.</span>
-      </article>
-    </div>
+</div></section>
+
+<section id="stack"><div class="wrap">
+  <div class="sec-head"><span class="label">06 / Stack</span><div><h2>Tools in daily use</h2></div></div>
+  <div class="stack">
+    <div><h4>Orchestration</h4><p>LangGraph, Anthropic SDK, DSPy, Google ADK, MCP</p></div>
+    <div><h4>Retrieval</h4><p>BM25 and vector search, RRF, cross-encoder reranking, pgvector, Qdrant, Pinecone, Neo4j, LanceDB</p></div>
+    <div><h4>Modeling</h4><p>PyMC, Bambi, LightGBM, statsmodels, MixedLM</p></div>
+    <div><h4>Evaluation</h4><p>Bootstrap CI gates, FinanceBench, LLM-as-judge, MASE and FVA, hit rate, MRR</p></div>
+    <div><h4>Observability</h4><p>LangFuse, MLflow</p></div>
+    <div><h4>Delivery</h4><p>AWS Bedrock and SageMaker, FastAPI, PostgreSQL, Redis, DuckDB, Docker, Next.js, Streamlit</p></div>
   </div>
-</section>
+</div></section>
 
-<section id="engagements">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="label">03 / Engagements</span>
-      <div>
-        <h2>Client work I can walk through</h2>
-        <p>Names and code stay private. I am happy to go through any of these in detail on a call.</p>
-      </div>
-    </div>
-    <div class="eng-scroll">
-      <table class="eng">
-        <tr><td>NBFC lending</td><td class="shape">Proofs of concept and enterprise builds: multi-agent orchestration, hybrid RAG and the observability around them.</td><td class="repo-cell">Repo on request, with client approval</td></tr>
-        <tr><td>FMCG, trade promotion</td><td class="shape">Bayesian estimation of promo response for a production optimization engine.</td><td class="repo-cell">Repo on request, with client approval</td></tr>
-        <tr><td>FMCG, demand and promo</td><td class="shape">Hierarchical elasticity modeling on sparse sales data, and customer segmentation.</td><td class="repo-cell">Repo on request, with client approval</td></tr>
-        <tr><td>Health publishing</td><td class="shape">Design of a three-layer content recommendation system.</td><td class="repo-cell">Repo on request, with client approval</td></tr>
-        <tr><td>Banking, FMCG, logistics</td><td class="shape">An enterprise agentic AI and RAG platform from an earlier role.</td><td class="repo-cell">Not shareable</td></tr>
-      </table>
-    </div>
+<section id="path"><div class="wrap">
+  <div class="sec-head"><span class="label">07 / Path</span><div><h2>From ERP rollouts to agent platforms</h2></div></div>
+  <div class="path">
+    <div class="path-row"><span class="label">Now</span><div><h3>AI Platform Lead, Happiest Minds Technologies</h3><p>Builds proofs of concept and enterprise AI projects for NBFC and FMCG clients: multi-agent orchestration, enterprise RAG, and the observability around them.</p></div></div>
+    <div class="path-row"><span class="label">Before</span><div><h3>AI Platform Lead, GenAI Systems, Wekalp (Aaren Technologies)</h3><p>Built and deployed the flagship platform above, along with an AI voice bot for collections, an internal chatbot and a payment-default propensity model.</p></div></div>
+    <div class="path-row"><span class="label">Before</span><div><h3>Assistant Manager, IT Planning, Aeon Credit Service India</h3><p>Worked inside NBFC lending: KYC, collections, and the loan origination to loan management handoff. This is where the domain knowledge behind Advay comes from.</p></div></div>
+    <div class="path-row"><span class="label">Early</span><div><h3>SAP SD Consultant, IBM</h3><p>Enterprise sales and distribution systems, the discipline of processes that must reconcile.</p></div></div>
+    <div class="path-row"><span class="label">Study</span><div><h3>M.Tech, NIT Rourkela</h3><p>Forward Deployed AI Engineering cohort at IIT Roorkee. Self-directed study continues in LLM harness engineering and evaluation.</p></div></div>
   </div>
-</section>
-
-<section id="stack">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="label">04 / Stack</span>
-      <div><h2>Tools in daily use</h2></div>
-    </div>
-    <div class="stack">
-      <div><h4>Orchestration</h4><p>LangGraph, Anthropic SDK, DSPy</p></div>
-      <div><h4>Retrieval</h4><p>BM25 and vector search, RRF, cross-encoder reranking, Qdrant, Pinecone, Neo4j, LanceDB</p></div>
-      <div><h4>Modeling</h4><p>PyMC, Bambi, LightGBM, statsmodels, MixedLM</p></div>
-      <div><h4>Evaluation</h4><p>Bootstrap CI gates, FinanceBench, Claude-as-judge, MASE and FVA, hit rate, MRR</p></div>
-      <div><h4>Observability</h4><p>LangFuse, MLflow</p></div>
-      <div><h4>Delivery</h4><p>FastAPI, PostgreSQL, Redis, Docker, Next.js, Streamlit, Cloud Run, Railway</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="path">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="label">05 / Path</span>
-      <div><h2>From ERP rollouts to agent platforms</h2></div>
-    </div>
-    <div class="path">
-      <div class="path-row"><span class="label">Now</span><div><h3>AI Platform Lead, Happiest Minds Technologies</h3><p>Builds proofs of concept and enterprise AI projects for NBFC and FMCG clients: multi-agent orchestration, enterprise RAG, and the observability around them.</p></div></div>
-      <div class="path-row"><span class="label">Before</span><div><h3>AI Platform Lead, GenAI Systems, Wekalp (Aaren Technologies)</h3><p>Led generative AI platform work.</p></div></div>
-      <div class="path-row"><span class="label">Before</span><div><h3>Assistant Manager, IT Planning, Aeon Credit Service India</h3><p>Worked inside NBFC lending: KYC, collections, and the loan origination to loan management handoff. This is where the domain knowledge behind Advay comes from.</p></div></div>
-      <div class="path-row"><span class="label">Early</span><div><h3>SAP SD Consultant, IBM</h3><p>Enterprise sales and distribution systems, the discipline of processes that must reconcile.</p></div></div>
-      <div class="path-row"><span class="label">Study</span><div><h3>M.Tech, NIT Rourkela</h3><p>Self-directed study continues in LLM harness engineering and evaluation.</p></div></div>
-    </div>
-  </div>
-</section>
+</div></section>
 </main>
 
-<footer>
+<footer class="coffee" id="coffee">
   <div class="wrap">
-    <span class="label">06 / Contact</span>
+    <span class="label">08 / Coffee talks</span>
     <div>
-      <h2>Building something that has to be right?</h2>
-      <a class="cta" href="https://github.com/amlanacharya">github.com/amlanacharya</a>
-      <p class="fine">Code for the systems above lives in the portfolio repository. Client projects are described by shape only, with no proprietary logic or data.</p>
+      <h2>Bring a hard problem. I will bring coffee.</h2>
+      <p class="lede" style="margin-top:14px">Open to conversations with teams hiring for agentic, harness and forward-deployed roles, and with anyone building in this space.</p>
+      <ul class="topics">
+        <li>Agent harnesses and loop design</li>
+        <li>Evaluating RAG honestly</li>
+        <li>Taking AI into regulated clients</li>
+        <li>Cost modeling for AI systems</li>
+        <li>Bayesian models for FMCG</li>
+      </ul>
+      <a class="cta" href="https://github.com/amlanacharya">Start on GitHub: amlanacharya</a>
+      <p class="fine">Code for the open systems lives in the portfolio repository. Client projects are described by shape only, with no proprietary logic or data.</p>
     </div>
   </div>
 </footer>
@@ -651,6 +594,29 @@ footer h2 { max-width: 18ch; }
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawEval);
   new MutationObserver(drawEval).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
+})();
+
+(function () {
+  var roots = document.querySelectorAll("[data-pdr]");
+  roots.forEach(function (root) {
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    var panels = Array.prototype.slice.call(root.querySelectorAll('[role="tabpanel"]'));
+    var select = function (i) {
+      tabs.forEach(function (t, j) {
+        t.setAttribute("aria-selected", j === i ? "true" : "false");
+        t.setAttribute("tabindex", j === i ? "0" : "-1");
+        panels[j].hidden = j !== i;
+      });
+      tabs[i].focus();
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(i); });
+      t.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { e.preventDefault(); select((i + 1) % tabs.length); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); select((i + tabs.length - 1) % tabs.length); }
+      });
+    });
+  });
 })();
 </script>
 </body>
