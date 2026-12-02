@@ -107,7 +107,7 @@ table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-nu
 th, td { text-align: left; padding: 7px 8px 7px 0; border-bottom: 1px solid var(--rule); }
 th { font-family: var(--font-mono); font-weight: 400; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 td.num, th.num { text-align: right; padding-right: 0; padding-left: 8px; }
-.bar { display: block; height: 6px; background: var(--rule); position: relative; min-width: 80px; }
+.bar { display: block; height: 6px; background: var(--rule); position: relative; min-width: 40px; }
 .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); }
 .chart { width: 100%; height: auto; display: block; }
 .chart text { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); }
@@ -129,25 +129,6 @@ td.num, th.num { text-align: right; padding-right: 0; padding-left: 8px; }
 .repo.open::before { background: var(--accent); border-color: var(--accent); }
 .repo a { color: var(--ink); text-underline-offset: 3px; }
 
-/* retrieval lab */
-.lab { background: var(--panel); border: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1.2fr; }
-.lab-in { padding: 24px; border-right: 1px solid var(--rule); }
-.lab-out { padding: 24px; }
-.lab-in h3, .lab-out h3 { font-family: var(--font-mono); font-weight: 400; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
-.ranks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; }
-.ranks ol { margin: 0; padding: 0; list-style: none; font-family: var(--font-mono); font-size: 13px; }
-.ranks li { display: flex; gap: 10px; padding: 3px 0; border-bottom: 1px dashed var(--rule); }
-.ranks li span:first-child { color: var(--muted); width: 14px; }
-.ctrl { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 13px; margin-bottom: 12px; }
-.ctrl input[type=range] { accent-color: var(--accent); flex: 1; min-width: 140px; }
-.toggle { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; font-family: var(--font-mono); font-size: 13px; }
-.toggle input { accent-color: var(--accent); width: 16px; height: 16px; }
-.fused { display: grid; gap: 7px; }
-.row { display: grid; grid-template-columns: 22px 38px 1fr 64px; gap: 10px; align-items: center; font-family: var(--font-mono); font-size: 13px; transition: transform .25s ease; }
-.row .track { height: 14px; background: color-mix(in srgb, var(--rule) 60%, transparent); position: relative; }
-.row .track i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); transition: width .25s ease; }
-.row .v { text-align: right; color: var(--muted); }
-
 /* stack + path */
 .stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--rule); background: var(--panel); }
 .stack div { padding: 20px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
@@ -167,6 +148,57 @@ footer h2 { max-width: 18ch; }
 .cta:hover { background: var(--accent); color: var(--paper); }
 .fine { margin-top: 28px; color: var(--muted); font-size: 14px; max-width: 70ch; }
 
+
+/* proof strip */
+.proof { padding: 8px 0 0; }
+.proof .wrap { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--rule); background: var(--panel); margin: 0 auto; width: calc(100% - 40px); max-width: 1080px; padding: 0; }
+.tile { padding: 20px 20px 22px; border-right: 1px solid var(--rule); }
+.tile:last-child { border-right: 0; }
+.tile b { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 4vw, 48px); line-height: 1; letter-spacing: -.01em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tile span { display: block; margin-top: 10px; font-size: 14.5px; color: var(--muted); line-height: 1.45; }
+.tile b.nw { white-space: nowrap; font-size: clamp(30px, 3.5vw, 42px); }
+.tile em { font-style: normal; display: block; margin-top: 8px; }
+/* case study */
+.cs { display: grid; grid-template-columns: repeat(3, 1fr); }
+.cs > div { padding: 24px; border-right: 1px solid var(--rule); }
+.cs > div:last-child { border-right: 0; }
+.cs h4 { margin: 0 0 10px; font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.cs p { margin: 0; font-size: 16px; }
+.panel { border-top: 1px solid var(--rule); padding: 24px; }
+.panel-cols > div { min-width: 0; }
+.panel-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.cs-title { padding: 24px 24px 4px; }
+.cs-title h3 { margin: 0; }
+/* plain list */
+.list { border-top: 1px solid var(--ink); margin-top: 8px; }
+.list-row { display: grid; grid-template-columns: 220px 1fr 240px; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.list-row h3 { font-family: var(--font-display); font-weight: 400; font-size: 24px; margin: 0; line-height: 1.15; }
+.list-row p { margin: 0; color: var(--muted); font-size: 15.5px; }
+.list-row .mono { color: var(--muted); }
+/* engagements */
+.eng { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--rule); }
+.eng th, .eng td { padding: 14px 16px; vertical-align: top; border-bottom: 1px solid var(--rule); text-align: left; }
+.eng td:first-child { font-family: var(--font-display); font-size: 22px; line-height: 1.15; width: 24%; }
+.eng td.shape { color: var(--muted); font-size: 15.5px; }
+.eng td.repo-cell { font-family: var(--font-mono); font-size: 12px; color: var(--muted); width: 20%; }
+.eng-scroll { overflow-x: auto; }
+.lead { font-weight: 600; margin: 0 0 8px !important; color: var(--ink) !important; font-size: 16.5px !important; }
+@media (max-width: 900px) {
+  .proof .wrap { grid-template-columns: 1fr 1fr; }
+  .tile:nth-child(2) { border-right: 0; }
+  .tile:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+  .cs { grid-template-columns: 1fr; }
+  .cs > div { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .cs > div:last-child { border-bottom: 0; }
+  .panel-cols { grid-template-columns: 1fr; }
+  .list-row { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (max-width: 640px) {
+  .proof .wrap { grid-template-columns: 1fr; }
+  .tile { border-right: 0 !important; border-bottom: 1px solid var(--rule); }
+  .tile:last-child { border-bottom: 0; }
+  .eng { min-width: 640px; }
+}
 @media (max-width: 900px) {
   .hero .wrap, .sheet-body, .lab { grid-template-columns: 1fr; }
   .sheet-main, .lab-in { border-right: 0; border-bottom: 1px solid var(--rule); }
@@ -197,11 +229,10 @@ footer h2 { max-width: 18ch; }
   <div class="wrap">
     <a class="name" href="#top">Amlan Acharya</a>
     <ul>
-      <li><a href="#rules">Rules</a></li>
+      <li><a href="#proof">Proof</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#depth">Depth</a></li>
-      <li><a href="#retrieval">Retrieval</a></li>
-      <li><a href="#stack">Stack</a></li>
+      <li><a href="#engagements">Clients</a></li>
       <li><a href="#path">Path</a></li>
     </ul>
   </div>
@@ -212,7 +243,7 @@ footer h2 { max-width: 18ch; }
     <div>
       <span class="label">AI Platform Lead / India</span>
       <h1>AI systems that <em>show their work.</em></h1>
-      <p class="lede">I design and ship agent and retrieval systems for <strong>NBFC lenders and FMCG companies</strong>. The model explains and synthesizes. Deterministic tools produce every number that matters, and a validator checks the answer before anyone sees it.</p>
+      <p class="lede">I design and ship agent, retrieval and modeling systems for <strong>NBFC lenders and FMCG companies</strong>. Models explain. Deterministic tools produce the numbers. Every change is scored against a gate before it ships.</p>
       <div class="facts">
         <span class="chip">LangGraph multi-agent</span>
         <span class="chip">Hybrid RAG</span>
@@ -227,46 +258,71 @@ footer h2 { max-width: 18ch; }
   </div>
 </header>
 
-<main>
-<section id="rules">
+<section class="proof" id="proof">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="label">01 / Rules</span>
-      <div>
-        <h2>Four rules I do not bend</h2>
-        <p>Written into the repo as architecture rules, then enforced in code. Each one comes from a failure I would rather not repeat in production.</p>
-      </div>
-    </div>
-    <div class="rules">
-      <div class="rule"><span class="mono n">R1</span><h3>Numbers come from SQL</h3><p>Business-critical figures are computed by deterministic tools. The model may explain them. It may not invent them.</p><span class="mono where">Advay</span></div>
-      <div class="rule"><span class="mono n">R2</span><h3>Retrieval is not truth</h3><p>The vector index finds evidence. The system of record decides. Lineage and policy live in a graph.</p><span class="mono where">Advay, Supply Chain</span></div>
-      <div class="rule"><span class="mono n">R3</span><h3>Validate, then compose</h3><p>Checks run before the final answer is written, so a bad result never gets a fluent explanation.</p><span class="mono where">Advay</span></div>
-      <div class="rule"><span class="mono n">R4</span><h3>Humans gate writes</h3><p>Anything that changes state stops at an approval step. Reads and simulations run freely.</p><span class="mono where">Supply Chain</span></div>
-    </div>
+    <div class="tile"><b class="nw">0.53 to 1.0</b><span>Router accuracy across four eval runs of a multi-agent system. Regressions stay in the log.</span></div>
+    <div class="tile"><b>252</b><span>SKUs forecast and reconciled across a region and channel hierarchy.</span></div>
+    <div class="tile"><b>5</b><span>Real bugs caught by schema contracts at module boundaries before they went silent.</span></div>
+    <div class="tile"><b>1.01</b><span>Max R-hat with zero divergences when the Bayesian promo model recovered known parameters.</span></div>
   </div>
 </section>
 
+<main>
 <section id="work">
   <div class="wrap">
     <div class="sec-head">
-      <span class="label">02 / Work</span>
+      <span class="label">01 / Case studies</span>
       <div>
-        <h2>Selected systems, shown as contracts</h2>
-        <p>Enterprise client work is confidential. These are open rebuilds in the same shape: the same architecture and the same discipline, with synthetic data.</p>
+        <h2>Two systems, from problem to result</h2>
+        <p>Open rebuilds of enterprise patterns on synthetic data, so the decisions can be inspected. Client engagements are listed further down.</p>
       </div>
     </div>
 
     <article class="sheet">
-      <div class="sheet-top"><span class="label">Sheet A / Advay</span><span class="label status wip">In progress, phases 1 and 2 complete</span></div>
-      <div class="sheet-body">
-        <div class="sheet-main">
-          <h3>Advay, an NBFC decision platform</h3>
-          <p>A local-first platform for lending teams to ask questions about collections and portfolio health, and get answers they can audit.</p>
-          <p class="dim">Phase 2 shipped the deterministic backbone: a canonical PostgreSQL schema, CSV ingestion with contract validation, dataset versioning and run tracking, a freshness check, and a SQL-backed <span class="mono">get_kpi</span> tool exposed through FastAPI. Retrieval, graph traversal and LangGraph workflows are deliberately held back until the numbers are trustworthy.</p>
-          <div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Neo4j</span><span class="tag">Pinecone</span><span class="tag">LangGraph</span><span class="tag">Langfuse</span><span class="tag">Redis</span><span class="tag">Streamlit</span></div>
+      <div class="sheet-top"><span class="label">Multi-agent decision support</span><span class="label status">Built, benchmarked, evaluated</span></div>
+      <div class="cs-title"><h3>Supply chain decision intelligence</h3></div>
+      <div class="cs">
+        <div><h4>Problem</h4><p>A delay shows up in the data, but its cause sits several hops upstream, and nobody can test a fix without touching live state.</p></div>
+        <div><h4>Decision</h4><p>Disruption events are graph nodes, so root cause is a walk upstream. What-ifs run on a cloned graph. Writes stop at a human approval gate. A router sends each question to one of four agents, and documents supply the playbook.</p></div>
+        <div><h4>Result</h4><p>The chosen router scored 0.90 on a 40-query set against seven candidates. Over four eval runs, router accuracy rose from 0.53 to 1.00 and the hallucination guard from 0.67 to 1.00.</p></div>
+      </div>
+      <div class="panel">
+        <div class="panel-cols" id="eval-wrap">
+          <div>
+            <span class="label">Eval harness, four runs against fixed gates</span>
+            <svg class="chart" id="eval-chart" viewBox="0 0 520 230" role="img" aria-label="Line chart of router accuracy, hallucination guard and faithfulness across four evaluation runs"></svg>
+            <p class="note">Run 1 failed three of eight gates and the report is kept. Run 3 regressed from 7 passing cases to 4, and that is logged too.</p>
+            <p class="note"><b>Faithfulness caveat.</b> The jump to 0.85 in run 4 came with a stronger judge model, so I do not count it as a like-for-like gain.</p>
+          </div>
+          <div>
+            <span class="label">Router benchmark, combined score</span>
+            <table id="router-table"></table>
+            <span class="label" style="display:block;margin-top:20px">Embeddings, hit rate at 3 and p50 latency</span>
+            <table>
+              <tr><th>Model</th><th class="num">HR@3</th><th class="num">p50</th></tr>
+              <tr><td>all-MiniLM-L6-v2</td><td class="num">1.00</td><td class="num">6 ms</td></tr>
+              <tr><td>bge-small-en-v1.5</td><td class="num">1.00</td><td class="num">13 ms</td></tr>
+              <tr><td>text-embedding-3-large</td><td class="num">1.00</td><td class="num">747 ms</td></tr>
+            </table>
+            <p class="note">The top embedders tied on quality, so latency decided: the small local model is over 100 times faster than the hosted one.</p>
+          </div>
         </div>
-        <div class="sheet-side">
-          <span class="label">Tool contract</span>
+        <div class="tags" style="margin-top:18px"><span class="tag">LangGraph</span><span class="tag">NetworkX</span><span class="tag">Qdrant</span><span class="tag">Groq</span><span class="tag">Ollama</span><span class="tag">Plotly</span><span class="tag">Streamlit</span></div>
+      </div>
+    </article>
+
+    <article class="sheet">
+      <div class="sheet-top"><span class="label">NBFC decision platform</span><span class="label status wip">In progress, phases 1 and 2 complete</span></div>
+      <div class="cs-title"><h3>Advay</h3></div>
+      <div class="cs">
+        <div><h4>Problem</h4><p>An assistant for lending teams is only useful if every figure it quotes can be audited back to the data.</p></div>
+        <div><h4>Decision</h4><p>Numbers come only from deterministic SQL tools. The vector index finds evidence and never decides. A graph holds lineage and policy scope. Validation runs before the answer is composed.</p></div>
+        <div><h4>Result</h4><p>Backbone shipped: canonical schema, contract-validated ingestion, versioned loads, a freshness check, and a SQL-backed KPI tool behind FastAPI, with tests for loader, freshness, filters and API. Retrieval and agents wait until the numbers are trusted.</p></div>
+      </div>
+      <div class="panel">
+        <div class="panel-cols">
+          <div>
+            <span class="label">Tool contract</span>
 <pre class="contract"><span class="k">tool</span>     get_kpi(kpi, filters)
 <span class="k">source</span>   SQL over the filtered grain
 <span class="k">formula</span>  collections_efficiency =
@@ -274,82 +330,27 @@ footer h2 { max-width: 18ch; }
 <span class="g">fails</span>    explicitly when SUM(due) = 0
 <span class="k">guards</span>   dataset freshness, contract
          validation, versioned loads</pre>
-          <span class="label">Role of each store</span>
-          <table>
-            <tr><td>PostgreSQL</td><td>canonical numbers</td></tr>
-            <tr><td>Neo4j</td><td>lineage, ownership, policy scope</td></tr>
-            <tr><td>Pinecone</td><td>retrieval only</td></tr>
-            <tr><td>Redis</td><td>local cache</td></tr>
-          </table>
-        </div>
-      </div>
-    </article>
-
-    <article class="sheet">
-      <div class="sheet-top"><span class="label">Sheet B / Supply chain decision intelligence</span><span class="label status">Built, benchmarked, evaluated</span></div>
-      <div class="sheet-body">
-        <div class="sheet-main">
-          <h3>Multi-agent reasoning over a live knowledge graph</h3>
-          <p>Ask a question in plain English. A router picks one of four agents: a semantic modeler for current state, a root-cause analyst, a simulator, or an action agent.</p>
-          <p class="dim">Disruption events are nodes, not status flags, so the root-cause agent can walk upstream to the event that caused a delay. The simulator clones the graph before applying a change, so what-ifs never touch live state. Writes stop at a LangGraph <span class="mono">interrupt_before</span> gate. Documents add the playbook: the graph says what is happening, retrieval says what to do about it.</p>
-          <div class="tags"><span class="tag">LangGraph StateGraph</span><span class="tag">NetworkX</span><span class="tag">Qdrant</span><span class="tag">Groq</span><span class="tag">Ollama</span><span class="tag">Plotly</span><span class="tag">Streamlit</span></div>
-          <p class="note"><b>Model choice was measured, not guessed.</b> Across seven candidate routers on a 40-query set, Groq llama-3.1-8b-instant scored best. The embedding bake-off ended in a tie at the top, so latency decided it.</p>
-        </div>
-        <div class="sheet-side">
-          <span class="label">Router benchmark, combined score</span>
-          <table id="router-table"></table>
-          <span class="label" style="display:block;margin-top:20px">Embeddings, hit rate at 3 and p50 latency</span>
-          <table>
-            <tr><th>Model</th><th class="num">HR@3</th><th class="num">p50</th></tr>
-            <tr><td>all-MiniLM-L6-v2</td><td class="num">1.00</td><td class="num">6 ms</td></tr>
-            <tr><td>bge-small-en-v1.5</td><td class="num">1.00</td><td class="num">13 ms</td></tr>
-            <tr><td>text-embedding-3-large</td><td class="num">1.00</td><td class="num">747 ms</td></tr>
-          </table>
-        </div>
-      </div>
-      <div style="border-top:1px solid var(--rule);padding:24px">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px" id="eval-wrap">
-          <div>
-            <span class="label">Eval harness, four runs against fixed gates</span>
-            <svg class="chart" id="eval-chart" viewBox="0 0 460 230" role="img" aria-label="Line chart of router accuracy, hallucination guard and faithfulness across four evaluation runs"></svg>
           </div>
           <div>
-            <p style="margin-top:6px">The first run failed three of eight gates, and I kept the report. Router accuracy went from 0.53 to 1.00 and the hallucination guard from 0.67 to 1.00 after targeted fixes. Run 3 was a regression, and it is in the log too.</p>
-            <p class="note"><b>Read faithfulness carefully.</b> The jump to 0.85 in run 4 came with a stronger judge model (Llama 3.3 70B in place of the 8B). It is evidence of a more reliable grader, and I do not count it as a like-for-like gain.</p>
+            <span class="label">What each store is allowed to decide</span>
+            <table>
+              <tr><td>PostgreSQL</td><td>canonical numbers</td></tr>
+              <tr><td>Neo4j</td><td>lineage, ownership, policy scope</td></tr>
+              <tr><td>Pinecone</td><td>retrieval only</td></tr>
+              <tr><td>Redis</td><td>local cache</td></tr>
+            </table>
+            <div class="tags" style="margin-top:16px"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Neo4j</span><span class="tag">Pinecone</span><span class="tag">LangGraph</span><span class="tag">Langfuse</span></div>
           </div>
         </div>
       </div>
     </article>
 
-    <div class="grid">
-      <article class="card">
-        <span class="label">Tool / full stack</span>
-        <h3>Paper2Notebook</h3>
-        <p>Turns a research paper, by PDF or arXiv link, into a runnable PyTorch notebook with extracted equations and a one-click Colab link.</p>
-        <span class="flow">PDF > PyMuPDF > Gemini 2.5 Pro > nbformat</span>
-        <div class="tags"><span class="tag">FastAPI</span><span class="tag">Next.js 14</span><span class="tag">TypeScript</span><span class="tag">Railway</span></div>
-      </article>
-      <article class="card">
-        <span class="label">LLMOps</span>
-        <h3>Phishing detection pipeline</h3>
-        <p>A classifier packaged for operation: configuration in YAML, experiments tracked in MLflow, a separate inference module, an API, and a Dockerfile.</p>
-        <span class="flow">data > train > MLflow > inference > API</span>
-        <div class="tags"><span class="tag">MLflow</span><span class="tag">Docker</span><span class="tag">FastAPI</span></div>
-      </article>
-      <article class="card">
-        <span class="label">Reference build / voice and chat</span>
-        <h3>WhatsApp and phone agents</h3>
-        <p>Studied from public course material to learn production voice stacks. A LangGraph WhatsApp companion with long-term memory, and a realtime phone agent over Twilio with swappable speech models.</p>
-        <span class="flow">call > STT > agent + search tool > TTS</span>
-        <div class="tags"><span class="tag">LangGraph</span><span class="tag">Qdrant</span><span class="tag">Twilio</span><span class="tag">Cloud Run</span></div>
-      </article>
-      <article class="card">
-        <span class="label">Early LLM experiments</span>
-        <h3>Llama 2 notebooks and apps</h3>
-        <p>Finance RAG on Llama 2, an automatic slide generator, a Llama 2 deployment on AWS Lambda, a pet-care chatbot, and a podcast summarizer built on Whisper.</p>
-        <span class="flow">where the hands-on habit started</span>
-        <div class="tags"><span class="tag">Llama 2</span><span class="tag">AWS</span><span class="tag">Streamlit</span><span class="tag">Whisper</span></div>
-      </article>
+    <span class="label">More builds</span>
+    <div class="list">
+      <div class="list-row"><h3>Paper2Notebook</h3><p>Turns a research paper, by PDF or arXiv link, into a runnable PyTorch notebook with a Colab link.</p><span class="mono">FastAPI, Next.js, Gemini</span></div>
+      <div class="list-row"><h3>Phishing detection</h3><p>A classifier packaged for operation: YAML config, MLflow-tracked experiments, inference module, API and Docker.</p><span class="mono">MLflow, Docker, FastAPI</span></div>
+      <div class="list-row"><h3>Voice and chat agents</h3><p>Reference builds from public course material: a LangGraph WhatsApp agent with long-term memory, and a realtime phone agent over Twilio.</p><span class="mono">LangGraph, Qdrant, Twilio</span></div>
+      <div class="list-row"><h3>Llama 2 experiments</h3><p>Finance RAG, a slide generator, a Lambda deployment, a pet-care bot and a podcast summarizer.</p><span class="mono">Llama 2, AWS, Whisper</span></div>
     </div>
   </div>
 </section>
@@ -357,10 +358,10 @@ footer h2 { max-width: 18ch; }
 <section id="depth">
   <div class="wrap">
     <div class="sec-head">
-      <span class="label">03 / Depth</span>
+      <span class="label">02 / Depth</span>
       <div>
-        <h2>Statistics, recommenders and the harness around them</h2>
-        <p>Agents are the visible part. Underneath sit models that have to be estimated properly, and test harnesses that prove a change helped. A hollow marker means client work: no repository link until the client agrees to share one.</p>
+        <h2>Modeling, recommenders and evaluation</h2>
+        <p>A hollow marker means client work. It has no repository link until the client agrees to share one.</p>
       </div>
     </div>
 
@@ -368,34 +369,33 @@ footer h2 { max-width: 18ch; }
     <div class="grid">
       <article class="card">
         <span class="label">Trade promotion optimization</span>
-        <h3>Bayesian hierarchical mixed-effects (BHME) estimation</h3>
-        <p>The beta step of a production promo engine reported Bayesian diagnostics that came from closed-form formulas, not sampling. I replaced it with <b>PyMC and NUTS</b> using crossed non-centered random intercepts and slopes across SKU, region and channel. The Hill saturation curves and the MILP and annealing optimizers downstream stay untouched.</p>
-        <p>Checked by parameter recovery on synthetic data before merge: max R-hat near 1.01 and zero divergences. Sampling latency means fits run as background jobs.</p>
-        <span class="flow">sparse cells > partial pooling > posterior beta > optimizer</span>
+        <h3>Bayesian hierarchical mixed-effects estimation</h3>
+        <p class="lead">Replaced simulated Bayesian diagnostics with real sampling in a production promo engine.</p>
+        <p>Crossed non-centered random intercepts and slopes across SKU, region and channel, fit with PyMC and NUTS. The Hill curves and the MILP and annealing optimizers downstream are untouched. Verified by parameter recovery before merge, and fits run as background jobs.</p>
         <div class="tags"><span class="tag">PyMC</span><span class="tag">ArviZ</span><span class="tag">statsmodels</span><span class="tag">MILP</span></div>
         <span class="repo">Client work. Repo on request, with client approval.</span>
       </article>
       <article class="card">
-        <span class="label">Promo response model</span>
+        <span class="label">Promo response</span>
         <h3>Elasticity on zero-heavy sales data</h3>
-        <p>Hierarchical model of unit sales over territory, channel, customer tier and SKU on roughly 297,000 rows, about half of them zeros. A log1p transform handles the skew and the sparse promo columns, and real NUTS sampling replaced a simulated sampler.</p>
-        <span class="flow">territory / channel / tier / SKU</span>
-        <div class="tags"><span class="tag">PyMC</span><span class="tag">Bambi</span><span class="tag">log1p</span></div>
+        <p class="lead">Estimated promo response on about 297,000 rows, half of them zeros.</p>
+        <p>Hierarchy of territory, channel, customer tier and SKU, a log1p transform for the skew, and real NUTS sampling in place of a simulated sampler.</p>
+        <div class="tags"><span class="tag">PyMC</span><span class="tag">Bambi</span></div>
         <span class="repo">Client data. Repo on request, with client approval.</span>
       </article>
       <article class="card">
         <span class="label">Forecasting</span>
         <h3>Hierarchical weekly demand pipeline</h3>
-        <p>252 SKUs across regions and channels on a synthetic dataset of 156 weeks and about 658,000 rows, with stockouts, promo lift, structural breaks and new launches built in. Censoring is corrected first, then ETS, Croston TSB and quantile LightGBM models are routed by demand pattern and reconciled with MinTrace. <b>Schema contracts at every module boundary caught five real bugs.</b></p>
-        <span class="flow">profile > censor-correct > STL > route > reconcile > MASE, FVA</span>
-        <div class="tags"><span class="tag">LightGBM</span><span class="tag">statsmodels</span><span class="tag">MLflow</span><span class="tag">LangGraph</span></div>
+        <p class="lead">252 SKUs forecast and reconciled, with five bugs caught by schema contracts.</p>
+        <p>Censoring corrected first, then ETS, Croston TSB and quantile LightGBM routed by demand pattern and reconciled with MinTrace. Each layer has to beat seasonal naive by segment before it stays.</p>
+        <div class="tags"><span class="tag">LightGBM</span><span class="tag">statsmodels</span><span class="tag">MLflow</span></div>
         <span class="repo open">Open code: <a href="https://github.com/amlanacharya/DS_Forecasting">DS_Forecasting</a></span>
       </article>
       <article class="card">
         <span class="label">Segmentation</span>
         <h3>Customer segments from discount data</h3>
-        <p>Clustering over promotional discount behaviour with NMF, K-Means and Gaussian mixtures, separating how large a customer is from how they buy.</p>
-        <span class="flow">size vs shape</span>
+        <p class="lead">Separated how large a customer is from how they buy.</p>
+        <p>Clustering over promotional discount behaviour with NMF, K-Means and Gaussian mixtures.</p>
         <div class="tags"><span class="tag">NMF</span><span class="tag">K-Means</span><span class="tag">GMM</span></div>
         <span class="repo">Client data. Repo on request, with client approval.</span>
       </article>
@@ -406,9 +406,9 @@ footer h2 { max-width: 18ch; }
       <article class="card" style="grid-column: 1 / -1">
         <span class="label">Design in progress</span>
         <h3>Wayfinder, a multi-engine content recommender</h3>
-        <p>A recommender for a health content publisher, serving anonymous readers across articles, videos, podcasts and how-to cards. It ships in three layers: <b>semantic similarity</b> from Qdrant embeddings on day 0, <b>item-based collaborative filtering</b> from session co-views on day 1, and a <b>knowledge graph</b> built from the condition taxonomy and internal links, aligned to MeSH and SNOMED CT, on day 2. A popularity signal scoped to condition clusters over a rolling window covers cold starts.</p>
-        <p>The method is inventory before architecture. A stakeholder questionnaire finds out which data exists, so the work splits cleanly into what is blocked and what can be built now. Re-ranking starts as a formula and becomes a learned model once behavioural signal accumulates.</p>
-        <div class="tags"><span class="tag">Qdrant</span><span class="tag">Next.js</span><span class="tag">Postgres</span><span class="tag">Knowledge graph</span><span class="tag">Item-based CF</span></div>
+        <p class="lead">A three-layer plan for a health publisher that ships value on day 0 and learns from behaviour later.</p>
+        <p>Semantic similarity from Qdrant embeddings first, item-based collaborative filtering from session co-views second, then a knowledge graph from the condition taxonomy and internal links, aligned to MeSH and SNOMED CT. A condition-scoped popularity signal covers cold starts. A stakeholder questionnaire inventories the real data before any architecture is committed, which splits the work into what is blocked and what can be built now.</p>
+        <div class="tags"><span class="tag">Qdrant</span><span class="tag">Next.js</span><span class="tag">Postgres</span><span class="tag">Knowledge graph</span></div>
         <span class="repo">Client work. Repo on request, with client approval.</span>
       </article>
     </div>
@@ -418,60 +418,54 @@ footer h2 { max-width: 18ch; }
       <article class="card">
         <span class="label">Study design</span>
         <h3>FinRAG, an eval-first RAG benchmark</h3>
-        <p>Offline hybrid RAG over SEC 10-K filings, scored on FinanceBench. The harness is built before any ingestion code. Changes pass a <b>bootstrap confidence-interval gate</b> against frozen baselines, and a Claude-as-judge rubric separates appropriate refusals from inappropriate ones.</p>
-        <div class="tags"><span class="tag">DuckDB</span><span class="tag">Docling</span><span class="tag">BGE-small</span><span class="tag">LanceDB</span></div>
+        <p class="lead">The harness comes before the ingestion code.</p>
+        <p>Offline hybrid RAG over SEC 10-K filings scored on FinanceBench. Changes pass a bootstrap confidence-interval gate against frozen baselines, and a Claude-as-judge rubric separates appropriate refusals from inappropriate ones.</p>
+        <div class="tags"><span class="tag">DuckDB</span><span class="tag">Docling</span><span class="tag">LanceDB</span></div>
         <span class="repo open">Personal study. Write-up to follow.</span>
       </article>
       <article class="card">
         <span class="label">Agent workflow</span>
         <h3>Plan, execute, review pipeline</h3>
-        <p>A LangGraph development pipeline where one model plans, a coding model executes and a third reviews, with every step traced in LangFuse so a bad hand-off can be found and fixed.</p>
-        <span class="flow">plan > execute > review > trace</span>
-        <div class="tags"><span class="tag">LangGraph</span><span class="tag">LangFuse</span><span class="tag">Claude</span></div>
+        <p class="lead">Three models in sequence, every hand-off traced.</p>
+        <p>A LangGraph development pipeline where one model plans, a coding model executes and a third reviews, with each step in LangFuse so a bad hand-off can be found.</p>
+        <div class="tags"><span class="tag">LangGraph</span><span class="tag">LangFuse</span></div>
         <span class="repo open">Personal tooling.</span>
       </article>
       <article class="card">
         <span class="label">Capstone design</span>
         <h3>Enclave, a private AI platform for regulated industries</h3>
-        <p>An airgapped, domain-agnostic platform in an 18-part architecture: vectorless-first retrieval, LangGraph orchestration, DSPy, guardrails, and a Domain Manifest that configures each industry. Designed during the Forward Deployed AI Engineering cohort at IIT Roorkee.</p>
-        <div class="tags"><span class="tag">LangGraph</span><span class="tag">DSPy</span><span class="tag">Guardrails</span></div>
+        <p class="lead">An airgapped, domain-agnostic platform in an 18-part architecture.</p>
+        <p>Vectorless-first retrieval, LangGraph orchestration, DSPy, guardrails, and a Domain Manifest that configures each industry. Designed in the Forward Deployed AI Engineering cohort at IIT Roorkee.</p>
         <span class="repo open">Architecture work, no client data.</span>
       </article>
       <article class="card">
         <span class="label">Practice</span>
-        <h3>Making AI tooling work inside locked-down networks</h3>
-        <p>Corporate proxies, data-loss prevention and managed machines break most AI tooling in unglamorous ways. I debug those layers, and I treat that ability as part of delivery, since a harness nobody can run does not count as shipped.</p>
-        <span class="flow">network > auth > tool > eval</span>
+        <h3>AI tooling inside locked-down networks</h3>
+        <p class="lead">A harness nobody can run is not shipped.</p>
+        <p>Corporate proxies, data-loss prevention and managed machines break AI tooling in unglamorous ways. I debug those layers as part of delivery.</p>
         <span class="repo open">Experience, not a repo.</span>
       </article>
     </div>
   </div>
 </section>
 
-<section id="retrieval">
+<section id="engagements">
   <div class="wrap">
     <div class="sec-head">
-      <span class="label">04 / Retrieval</span>
+      <span class="label">03 / Engagements</span>
       <div>
-        <h2>Hybrid search, fused by rank</h2>
-        <p>My production pipelines combine BM25 and vector search, merge them with reciprocal rank fusion, then rerank with a cross-encoder. Move the constant and watch the order change. The documents and scores here are illustrative.</p>
+        <h2>Client work I can walk through</h2>
+        <p>Names and code stay private. I am happy to go through any of these in detail on a call.</p>
       </div>
     </div>
-    <div class="lab">
-      <div class="lab-in">
-        <h3>Inputs</h3>
-        <div class="ranks">
-          <div><span class="label">BM25</span><ol id="bm25"></ol></div>
-          <div><span class="label">Vector</span><ol id="vec"></ol></div>
-        </div>
-        <div class="ctrl"><label for="k">RRF constant k</label><input type="range" id="k" min="1" max="100" value="60"><span id="kv">60</span></div>
-        <label class="toggle" for="rerank"><input type="checkbox" id="rerank">Apply cross-encoder rerank</label>
-      </div>
-      <div class="lab-out">
-        <h3 id="lab-title">Fused ranking</h3>
-        <div class="fused" id="fused"></div>
-        <p class="note" id="lab-note"></p>
-      </div>
+    <div class="eng-scroll">
+      <table class="eng">
+        <tr><td>NBFC lending</td><td class="shape">Proofs of concept and enterprise builds: multi-agent orchestration, hybrid RAG and the observability around them.</td><td class="repo-cell">Repo on request, with client approval</td></tr>
+        <tr><td>FMCG, trade promotion</td><td class="shape">Bayesian estimation of promo response for a production optimization engine.</td><td class="repo-cell">Repo on request, with client approval</td></tr>
+        <tr><td>FMCG, demand and promo</td><td class="shape">Hierarchical elasticity modeling on sparse sales data, and customer segmentation.</td><td class="repo-cell">Repo on request, with client approval</td></tr>
+        <tr><td>Health publishing</td><td class="shape">Design of a three-layer content recommendation system.</td><td class="repo-cell">Repo on request, with client approval</td></tr>
+        <tr><td>Banking, FMCG, logistics</td><td class="shape">An enterprise agentic AI and RAG platform from an earlier role.</td><td class="repo-cell">Not shareable</td></tr>
+      </table>
     </div>
   </div>
 </section>
@@ -479,16 +473,16 @@ footer h2 { max-width: 18ch; }
 <section id="stack">
   <div class="wrap">
     <div class="sec-head">
-      <span class="label">05 / Stack</span>
-      <div><h2>What I reach for, and why</h2></div>
+      <span class="label">04 / Stack</span>
+      <div><h2>Tools in daily use</h2></div>
     </div>
     <div class="stack">
-      <div><h4>Orchestration</h4><p>LangGraph state machines with interrupts, routing and tool nodes. Anthropic SDK for direct tool use.</p></div>
-      <div><h4>Retrieval</h4><p>BM25 plus vector search, reciprocal rank fusion, cross-encoder reranking. Qdrant, Pinecone, and graph lookups in Neo4j.</p></div>
-      <div><h4>Data and modeling</h4><p>PostgreSQL for canonical numbers, Redis for caching, versioned ingestion with contract checks. PyMC for Bayesian hierarchical models, LightGBM and statsmodels for forecasting.</p></div>
-      <div><h4>Evaluation</h4><p>Fixed gates for faithfulness, relevance, context precision and recall, hit rate, MRR, router accuracy and refusal behavior.</p></div>
-      <div><h4>Observability</h4><p>LangFuse tracing across agent steps, and MLflow for experiment tracking.</p></div>
-      <div><h4>Delivery</h4><p>FastAPI services, Streamlit and Next.js front ends, Docker, Railway and Cloud Run. Daily work on Windows with WSL2.</p></div>
+      <div><h4>Orchestration</h4><p>LangGraph, Anthropic SDK, DSPy</p></div>
+      <div><h4>Retrieval</h4><p>BM25 and vector search, RRF, cross-encoder reranking, Qdrant, Pinecone, Neo4j, LanceDB</p></div>
+      <div><h4>Modeling</h4><p>PyMC, Bambi, LightGBM, statsmodels, MixedLM</p></div>
+      <div><h4>Evaluation</h4><p>Bootstrap CI gates, FinanceBench, Claude-as-judge, MASE and FVA, hit rate, MRR</p></div>
+      <div><h4>Observability</h4><p>LangFuse, MLflow</p></div>
+      <div><h4>Delivery</h4><p>FastAPI, PostgreSQL, Redis, Docker, Next.js, Streamlit, Cloud Run, Railway</p></div>
     </div>
   </div>
 </section>
@@ -496,7 +490,7 @@ footer h2 { max-width: 18ch; }
 <section id="path">
   <div class="wrap">
     <div class="sec-head">
-      <span class="label">06 / Path</span>
+      <span class="label">05 / Path</span>
       <div><h2>From ERP rollouts to agent platforms</h2></div>
     </div>
     <div class="path">
@@ -512,7 +506,7 @@ footer h2 { max-width: 18ch; }
 
 <footer>
   <div class="wrap">
-    <span class="label">07 / Contact</span>
+    <span class="label">06 / Contact</span>
     <div>
       <h2>Building something that has to be right?</h2>
       <a class="cta" href="https://github.com/amlanacharya">github.com/amlanacharya</a>
@@ -627,12 +621,12 @@ footer h2 { max-width: 18ch; }
   /* ---------- eval chart ---------- */
   var runs = ["Run 1", "Run 2", "Run 3", "Run 4"];
   var series = [
-    { name: "router accuracy", v: [0.533, 0.933, 1.0, 1.0], gate: 0.9, c: "--accent" },
-    { name: "hallucination guard", v: [0.667, 1.0, 1.0, 1.0], gate: 1.0, c: "--ink" },
+    { name: "router", v: [0.533, 0.933, 1.0, 1.0], gate: 0.9, c: "--accent" },
+    { name: "hallucination", v: [0.667, 1.0, 1.0, 1.0], gate: 1.0, c: "--ink" },
     { name: "faithfulness", v: [0.600, 0.662, 0.625, 0.850], gate: 0.8, c: "--gate" }
   ];
   var drawEval = function () {
-    var W = 460, H = 230, L = 38, R = 120, T = 14, B = 30, pw = W - L - R, ph = H - T - B;
+    var W = 520, H = 230, L = 38, R = 150, T = 14, B = 30, pw = W - L - R, ph = H - T - B;
     var x = function (i) { return L + (pw * i) / (runs.length - 1); };
     var y = function (v) { return T + ph * (1 - (v - 0.4) / 0.6); };
     var rule = cssVar("--rule"), out = "";
@@ -656,40 +650,7 @@ footer h2 { max-width: 18ch; }
   drawEval();
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawEval);
   new MutationObserver(drawEval).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  var fitEval = function () { el("eval-wrap").style.gridTemplateColumns = window.innerWidth < 760 ? "1fr" : "1fr 1fr"; };
-  fitEval(); window.addEventListener("resize", fitEval);
 
-  /* ---------- retrieval lab ---------- */
-  var bm25 = ["D3", "D1", "D7", "D2", "D5"];
-  var vec = ["D2", "D3", "D8", "D1", "D6"];
-  var cross = { D1: 0.41, D2: 0.93, D3: 0.71, D5: 0.12, D6: 0.18, D7: 0.22, D8: 0.35 };
-  var listHtml = function (arr) { return arr.map(function (d, i) { return "<li><span>" + (i + 1) + "</span><span>" + d + "</span></li>"; }).join(""); };
-  el("bm25").innerHTML = listHtml(bm25);
-  el("vec").innerHTML = listHtml(vec);
-
-  var fuse = function (k) {
-    var score = {};
-    [bm25, vec].forEach(function (lst) { lst.forEach(function (d, i) { score[d] = (score[d] || 0) + 1 / (k + i + 1); }); });
-    return Object.keys(score).map(function (d) { return { d: d, s: score[d] }; }).sort(function (a, b) { return b.s - a.s; });
-  };
-  var renderLab = function () {
-    var k = +el("k").value, rerank = el("rerank").checked;
-    el("kv").textContent = k;
-    var fused = fuse(k), rows = fused;
-    if (rerank) { rows = fused.slice(0, 5).map(function (r) { return { d: r.d, s: cross[r.d] }; }).sort(function (a, b) { return b.s - a.s; }); }
-    var max = Math.max.apply(null, rows.map(function (r) { return r.s; }));
-    el("lab-title").textContent = rerank ? "After cross-encoder rerank, top 5" : "Fused ranking by RRF";
-    el("fused").innerHTML = rows.map(function (r, i) {
-      var inBoth = bm25.indexOf(r.d) >= 0 && vec.indexOf(r.d) >= 0;
-      return '<div class="row"><span style="color:var(--muted)">' + (i + 1) + "</span><span>" + r.d + '</span><span class="track"><i style="width:' + (r.s / max * 100) + '%;' + (inBoth || rerank ? "" : "opacity:.45") + '"></i></span><span class="v">' + r.s.toFixed(rerank ? 2 : 4) + "</span></div>";
-    }).join("");
-    el("lab-note").textContent = rerank
-      ? "The cross-encoder reads query and passage together, so it can promote a document both retrievers ranked low."
-      : "Documents found by both retrievers (full bars) outrank documents found by one. Lower k rewards top ranks more strongly.";
-  };
-  el("k").addEventListener("input", renderLab);
-  el("rerank").addEventListener("change", renderLab);
-  renderLab();
 })();
 </script>
 </body>
