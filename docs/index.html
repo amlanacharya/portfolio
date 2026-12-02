@@ -58,6 +58,8 @@ nav ul a:hover { color: var(--ink); }
 
 /* hero */
 .hero { padding: 64px 0 40px; }
+.eyebrow { display: flex; align-items: center; gap: 16px; }
+.avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 1px solid var(--rule); background: var(--panel); flex: none; }
 .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
 h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 6.4vw, 84px); line-height: .98; letter-spacing: -.02em; margin: 14px 0 22px; text-wrap: balance; }
 h1 em { font-style: italic; color: var(--accent); }
@@ -241,7 +243,7 @@ footer h2 { max-width: 18ch; }
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="label">AI Platform Lead / India</span>
+      <div class="eyebrow"><img class="avatar" src="amlan.jpg" alt="Portrait of Amlan Acharya" width="72" height="72"><span class="label">AI Platform Lead / India</span></div>
       <h1>AI systems that <em>show their work.</em></h1>
       <p class="lede">I design and ship agent, retrieval and modeling systems for <strong>NBFC lenders and FMCG companies</strong>. Models explain. Deterministic tools produce the numbers. Every change is scored against a gate before it ships.</p>
       <div class="facts">
