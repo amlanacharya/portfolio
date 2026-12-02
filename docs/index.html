@@ -120,6 +120,14 @@ td.num, th.num { text-align: right; padding-right: 0; padding-left: 8px; }
 .card h3 { font-family: var(--font-display); font-weight: 400; font-size: 28px; margin: 0; line-height: 1.1; }
 .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
 .card .flow { font-family: var(--font-mono); font-size: 12px; color: var(--ink); border-left: 2px solid var(--accent); padding-left: 10px; }
+.card p b { color: var(--ink); font-weight: 600; }
+.group { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 44px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.group:first-of-type { margin-top: 0; }
+.group h3 { font-family: var(--font-display); font-weight: 400; font-size: 32px; margin: 0; line-height: 1.1; }
+.repo { margin-top: auto; padding-top: 6px; font-family: var(--font-mono); font-size: 12px; display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.repo::before { content: ""; width: 8px; height: 8px; border: 1.5px solid var(--gate); border-radius: 50%; flex: none; }
+.repo.open::before { background: var(--accent); border-color: var(--accent); }
+.repo a { color: var(--ink); text-underline-offset: 3px; }
 
 /* retrieval lab */
 .lab { background: var(--panel); border: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1.2fr; }
@@ -191,6 +199,7 @@ footer h2 { max-width: 18ch; }
     <ul>
       <li><a href="#rules">Rules</a></li>
       <li><a href="#work">Work</a></li>
+      <li><a href="#depth">Depth</a></li>
       <li><a href="#retrieval">Retrieval</a></li>
       <li><a href="#stack">Stack</a></li>
       <li><a href="#path">Path</a></li>
@@ -345,10 +354,104 @@ footer h2 { max-width: 18ch; }
   </div>
 </section>
 
+<section id="depth">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">03 / Depth</span>
+      <div>
+        <h2>Statistics, recommenders and the harness around them</h2>
+        <p>Agents are the visible part. Underneath sit models that have to be estimated properly, and test harnesses that prove a change helped. A hollow marker means client work: no repository link until the client agrees to share one.</p>
+      </div>
+    </div>
+
+    <div class="group"><h3>Data science and Bayesian modeling</h3><span class="label">FMCG</span></div>
+    <div class="grid">
+      <article class="card">
+        <span class="label">Trade promotion optimization</span>
+        <h3>Bayesian hierarchical mixed-effects (BHME) estimation</h3>
+        <p>The beta step of a production promo engine reported Bayesian diagnostics that came from closed-form formulas, not sampling. I replaced it with <b>PyMC and NUTS</b> using crossed non-centered random intercepts and slopes across SKU, region and channel. The Hill saturation curves and the MILP and annealing optimizers downstream stay untouched.</p>
+        <p>Checked by parameter recovery on synthetic data before merge: max R-hat near 1.01 and zero divergences. Sampling latency means fits run as background jobs.</p>
+        <span class="flow">sparse cells > partial pooling > posterior beta > optimizer</span>
+        <div class="tags"><span class="tag">PyMC</span><span class="tag">ArviZ</span><span class="tag">statsmodels</span><span class="tag">MILP</span></div>
+        <span class="repo">Client work. Repo on request, with client approval.</span>
+      </article>
+      <article class="card">
+        <span class="label">Promo response model</span>
+        <h3>Elasticity on zero-heavy sales data</h3>
+        <p>Hierarchical model of unit sales over territory, channel, customer tier and SKU on roughly 297,000 rows, about half of them zeros. A log1p transform handles the skew and the sparse promo columns, and real NUTS sampling replaced a simulated sampler.</p>
+        <span class="flow">territory / channel / tier / SKU</span>
+        <div class="tags"><span class="tag">PyMC</span><span class="tag">Bambi</span><span class="tag">log1p</span></div>
+        <span class="repo">Client data. Repo on request, with client approval.</span>
+      </article>
+      <article class="card">
+        <span class="label">Forecasting</span>
+        <h3>Hierarchical weekly demand pipeline</h3>
+        <p>252 SKUs across regions and channels on a synthetic dataset of 156 weeks and about 658,000 rows, with stockouts, promo lift, structural breaks and new launches built in. Censoring is corrected first, then ETS, Croston TSB and quantile LightGBM models are routed by demand pattern and reconciled with MinTrace. <b>Schema contracts at every module boundary caught five real bugs.</b></p>
+        <span class="flow">profile > censor-correct > STL > route > reconcile > MASE, FVA</span>
+        <div class="tags"><span class="tag">LightGBM</span><span class="tag">statsmodels</span><span class="tag">MLflow</span><span class="tag">LangGraph</span></div>
+        <span class="repo open">Open code: <a href="https://github.com/amlanacharya/DS_Forecasting">DS_Forecasting</a></span>
+      </article>
+      <article class="card">
+        <span class="label">Segmentation</span>
+        <h3>Customer segments from discount data</h3>
+        <p>Clustering over promotional discount behaviour with NMF, K-Means and Gaussian mixtures, separating how large a customer is from how they buy.</p>
+        <span class="flow">size vs shape</span>
+        <div class="tags"><span class="tag">NMF</span><span class="tag">K-Means</span><span class="tag">GMM</span></div>
+        <span class="repo">Client data. Repo on request, with client approval.</span>
+      </article>
+    </div>
+
+    <div class="group"><h3>Recommendation systems</h3><span class="label">Content</span></div>
+    <div class="grid">
+      <article class="card" style="grid-column: 1 / -1">
+        <span class="label">Design in progress</span>
+        <h3>Wayfinder, a multi-engine content recommender</h3>
+        <p>A recommender for a health content publisher, serving anonymous readers across articles, videos, podcasts and how-to cards. It ships in three layers: <b>semantic similarity</b> from Qdrant embeddings on day 0, <b>item-based collaborative filtering</b> from session co-views on day 1, and a <b>knowledge graph</b> built from the condition taxonomy and internal links, aligned to MeSH and SNOMED CT, on day 2. A popularity signal scoped to condition clusters over a rolling window covers cold starts.</p>
+        <p>The method is inventory before architecture. A stakeholder questionnaire finds out which data exists, so the work splits cleanly into what is blocked and what can be built now. Re-ranking starts as a formula and becomes a learned model once behavioural signal accumulates.</p>
+        <div class="tags"><span class="tag">Qdrant</span><span class="tag">Next.js</span><span class="tag">Postgres</span><span class="tag">Knowledge graph</span><span class="tag">Item-based CF</span></div>
+        <span class="repo">Client work. Repo on request, with client approval.</span>
+      </article>
+    </div>
+
+    <div class="group"><h3>Harness engineering and evaluation</h3><span class="label">Proof that it works</span></div>
+    <div class="grid">
+      <article class="card">
+        <span class="label">Study design</span>
+        <h3>FinRAG, an eval-first RAG benchmark</h3>
+        <p>Offline hybrid RAG over SEC 10-K filings, scored on FinanceBench. The harness is built before any ingestion code. Changes pass a <b>bootstrap confidence-interval gate</b> against frozen baselines, and a Claude-as-judge rubric separates appropriate refusals from inappropriate ones.</p>
+        <div class="tags"><span class="tag">DuckDB</span><span class="tag">Docling</span><span class="tag">BGE-small</span><span class="tag">LanceDB</span></div>
+        <span class="repo open">Personal study. Write-up to follow.</span>
+      </article>
+      <article class="card">
+        <span class="label">Agent workflow</span>
+        <h3>Plan, execute, review pipeline</h3>
+        <p>A LangGraph development pipeline where one model plans, a coding model executes and a third reviews, with every step traced in LangFuse so a bad hand-off can be found and fixed.</p>
+        <span class="flow">plan > execute > review > trace</span>
+        <div class="tags"><span class="tag">LangGraph</span><span class="tag">LangFuse</span><span class="tag">Claude</span></div>
+        <span class="repo open">Personal tooling.</span>
+      </article>
+      <article class="card">
+        <span class="label">Capstone design</span>
+        <h3>Enclave, a private AI platform for regulated industries</h3>
+        <p>An airgapped, domain-agnostic platform in an 18-part architecture: vectorless-first retrieval, LangGraph orchestration, DSPy, guardrails, and a Domain Manifest that configures each industry. Designed during the Forward Deployed AI Engineering cohort at IIT Roorkee.</p>
+        <div class="tags"><span class="tag">LangGraph</span><span class="tag">DSPy</span><span class="tag">Guardrails</span></div>
+        <span class="repo open">Architecture work, no client data.</span>
+      </article>
+      <article class="card">
+        <span class="label">Practice</span>
+        <h3>Making AI tooling work inside locked-down networks</h3>
+        <p>Corporate proxies, data-loss prevention and managed machines break most AI tooling in unglamorous ways. I debug those layers, and I treat that ability as part of delivery, since a harness nobody can run does not count as shipped.</p>
+        <span class="flow">network > auth > tool > eval</span>
+        <span class="repo open">Experience, not a repo.</span>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="retrieval">
   <div class="wrap">
     <div class="sec-head">
-      <span class="label">03 / Retrieval</span>
+      <span class="label">04 / Retrieval</span>
       <div>
         <h2>Hybrid search, fused by rank</h2>
         <p>My production pipelines combine BM25 and vector search, merge them with reciprocal rank fusion, then rerank with a cross-encoder. Move the constant and watch the order change. The documents and scores here are illustrative.</p>
@@ -376,13 +479,13 @@ footer h2 { max-width: 18ch; }
 <section id="stack">
   <div class="wrap">
     <div class="sec-head">
-      <span class="label">04 / Stack</span>
+      <span class="label">05 / Stack</span>
       <div><h2>What I reach for, and why</h2></div>
     </div>
     <div class="stack">
       <div><h4>Orchestration</h4><p>LangGraph state machines with interrupts, routing and tool nodes. Anthropic SDK for direct tool use.</p></div>
       <div><h4>Retrieval</h4><p>BM25 plus vector search, reciprocal rank fusion, cross-encoder reranking. Qdrant, Pinecone, and graph lookups in Neo4j.</p></div>
-      <div><h4>Data</h4><p>PostgreSQL for canonical numbers, Redis for caching, versioned ingestion with contract checks.</p></div>
+      <div><h4>Data and modeling</h4><p>PostgreSQL for canonical numbers, Redis for caching, versioned ingestion with contract checks. PyMC for Bayesian hierarchical models, LightGBM and statsmodels for forecasting.</p></div>
       <div><h4>Evaluation</h4><p>Fixed gates for faithfulness, relevance, context precision and recall, hit rate, MRR, router accuracy and refusal behavior.</p></div>
       <div><h4>Observability</h4><p>LangFuse tracing across agent steps, and MLflow for experiment tracking.</p></div>
       <div><h4>Delivery</h4><p>FastAPI services, Streamlit and Next.js front ends, Docker, Railway and Cloud Run. Daily work on Windows with WSL2.</p></div>
@@ -393,7 +496,7 @@ footer h2 { max-width: 18ch; }
 <section id="path">
   <div class="wrap">
     <div class="sec-head">
-      <span class="label">05 / Path</span>
+      <span class="label">06 / Path</span>
       <div><h2>From ERP rollouts to agent platforms</h2></div>
     </div>
     <div class="path">
@@ -409,7 +512,7 @@ footer h2 { max-width: 18ch; }
 
 <footer>
   <div class="wrap">
-    <span class="label">06 / Contact</span>
+    <span class="label">07 / Contact</span>
     <div>
       <h2>Building something that has to be right?</h2>
       <a class="cta" href="https://github.com/amlanacharya">github.com/amlanacharya</a>
